@@ -6,36 +6,53 @@
 
     <title>Student Hub - Universiteti Ukshin Hoti</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 
 <body>
-    <header>
-        <nav class="navbar">
 
-            <div class="logo">
-                <span>Student</span> Hub
-            </div>
+<header>
+    <nav class="navbar">
 
-            <ul class="nav-links">
-                <li><a href="index.php">Ballina</a></li>
-                <li><a href="#about">Rreth nesh</a></li>
-                <li><a href="#features">Shërbimet</a></li>
-                <li><a href="#announcements">Njoftimet</a></li>
-                <li><a href="#contact">Kontakti</a></li>
-            </ul>
+        <a href="index.php" class="logo">
+            <span class="logo-symbol">
+                <span class="logo-h">H</span>
+                <span class="logo-u">U</span>
+                <span class="logo-b">B</span>
+                <span class="logo-magnifier"></span>
+            </span>
+        </a>
 
-            <a href="login.php" class="login-btn">Hyr</a>
+        <ul class="nav-links">
+            <li><a href="index.php">Ballina</a></li>
+            <li><a href="#about">Rreth nesh</a></li>
+            <li><a href="#features">Shërbimet</a></li>
+            <li><a href="#announcements">Njoftimet</a></li>
+            <li><a href="#contact">Kontakti</a></li>
+        </ul>
 
-        </nav>
-    </header>
+        <a href="login.php" class="login-btn">Hyr</a>
+
+    </nav>
+</header>
 
     <section class="hero">
 
-        <div class="hero-slideshow">
-             <div class="slide"></div>
-             <div class="slide"></div>
-        </div>
+     
+
+<div class="hero-slideshow">
+    <div class="hero-image active" style="background-image: url('images/foto1.jpeg');"></div>
+
+    <div class="hero-image" style="background-image: url('images/foto2.png');"></div>
+
+    <div class="hero-image" style="background-image: url('images/foto3.png');"></div>
+</div>
+
+<div class="video-dots">
+    <button class="dot active" type="button" data-slide="0" aria-label="Foto 1"></button>
+    <button class="dot" type="button" data-slide="1" aria-label="Foto 2"></button>
+    <button class="dot" type="button" data-slide="2" aria-label="Foto 3"></button>
+</div>
 
         <div class="hero-content">
 
@@ -71,31 +88,135 @@
 
     </section>
 
-    <section class="about" id="about">
+   
+<section id="about" class="about-section">
 
-        <div class="section-title">
-            <p>STUDENT HUB</p>
-            <h2>Gjithçka për studentin në një vend</h2>
+    <div class="about-banner">
+        <h1>Rreth Nesh</h1>
+    </div>
+
+    <div class="about-main">
+
+        <div class="about-top">
+
+            <div class="about-text">
+                <span class="about-small-title">MIRË SE VINI NË STUDENT HUB</span>
+
+                <h2>Një platformë për çdo student</h2>
+
+                <p>
+                    Student Hub është një platformë akademike e krijuar
+                    për t'ua lehtësuar studentëve menaxhimin e
+                    aktiviteteve të tyre universitare.
+                </p>
+
+                <p>
+                    Përmes kësaj platforme, studentët mund të
+                    kontrollojnë orarin, lëndët, detyrat, notat,
+                    provimet, njoftimet dhe materialet mësimore
+                    në një vend të vetëm.
+                </p>
+
+                <a href="#features" class="about-button">Shiko Shërbimet</a>
+            </div>
+
+            <div class="about-photo">
+                <img src="images/foto1.jpeg" alt="Studentët e universitetit">
+            </div>
+
         </div>
 
-        <div class="about-content">
+        <div class="about-bottom">
 
-            <p>
-                Student Hub është një platformë e krijuar për të
-                ndihmuar studentët në menaxhimin e jetës së tyre
-                akademike në mënyrë më të organizuar dhe më të
-                thjeshtë.
-            </p>
+            <div class="about-activities">
+                <span class="about-small-title">PLATFORMA JONË</span>
 
-            <p>
-                Përmes kësaj platforme studentët mund të kontrollojnë
-                orarin, lëndët, detyrat, notat, provimet, njoftimet
-                dhe materialet për përgatitje gjatë afateve të provimeve.
-            </p>
+                <h2>Aktivitetet dhe mundësitë që ofrojmë</h2>
+
+                <p>
+                    Student Hub ndihmon studentët të organizojnë
+                    më lehtë aktivitetet akademike dhe të kenë
+                    qasje të shpejtë në informacionet e nevojshme.
+                </p>
+
+                <p>
+                    Platforma mundëson menaxhimin e orarit,
+                    ndjekjen e detyrave, kontrollimin e notave
+                    dhe informimin për provimet dhe njoftimet.
+                </p>
+            </div>
+
+            <div class="about-progress">
+
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Menaxhimi i orarit</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:90%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Detyrat dhe materialet</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:85%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Notat dhe provimet</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:95%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Njoftimet akademike</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:80%"></div>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 
-    </section>
+    </div>
+
+    <div class="about-stats">
+        <div class="stat-box">
+            <h3>01</h3>
+            <p>Platformë akademike</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>03</h3>
+            <p>Role përdoruesish</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>06+</h3>
+            <p>Shërbime për studentët</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>24/7</h3>
+            <p>Qasje në platformë</p>
+        </div>
+    </div>
+
+</section>
 
     <section class="features" id="features">
 
@@ -239,6 +360,6 @@
         </div>
 
     </footer>
-<script src="js/script.js?v=2"></script>
+<script src="js/script.js?v=20"></script>
 </body>
 </html>

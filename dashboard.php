@@ -79,20 +79,28 @@ $title = $roles[$role] ?? "Përdorues";
                 <a href="assignments.php" class="dashboard-card"><h3>Detyrat</h3><p>Kontrollo detyrat dhe afatet.</p></a>
                 <a href="grades.php" class="dashboard-card"><h3>Notat e mia</h3><p>Shiko rezultatet akademike.</p></a>
                 <div class="dashboard-card"><h3>Provimet</h3><p>Kontrollo datat e provimeve.</p></div>
-                <div class="dashboard-card"><h3>Materialet</h3><p>Materialet për studim.</p></div>
             <?php elseif ($role === "profesor"): ?>
                 <div class="dashboard-card"><h3>Lëndët e mia</h3><p>Menaxho lëndët që ligjëron.</p></div>
                 <div class="dashboard-card"><h3>Studentët</h3><p>Shiko studentët e regjistruar.</p></div>
                 <a href="grades.php" class="dashboard-card"><h3>Menaxhimi i notave</h3><p>Vendos dhe përditëso notat.</p></a>
                 <a href="assignments.php" class="dashboard-card"><h3>Detyrat</h3><p>Krijo dhe menaxho detyra.</p></a>
-                <div class="dashboard-card"><h3>Njoftimet</h3><p>Publiko njoftime akademike.</p></div>
                 <div class="dashboard-card"><h3>Konsultimet</h3><p>Menaxho konsultimet.</p></div>
             <?php elseif ($role === "admin"): ?>
                 <div class="dashboard-card"><h3>Përdoruesit</h3><p>Menaxho llogaritë e përdoruesve.</p></div>
                 <div class="dashboard-card"><h3>Departamentet</h3><p>Menaxho departamentet.</p></div>
                 <div class="dashboard-card"><h3>Lëndët</h3><p>Menaxho lëndët universitare.</p></div>
+            
             <?php endif; ?>
+
+            <?php if ($role === "student" || $role === "profesor"): ?>
+                <a href="messages.php" class="dashboard-card">
+                    <h3>Mesazhet</h3>
+                    <p>Shkëmbe mesazhe me studentët dhe profesorët.</p>
+                </a>
+            <?php endif; ?>
+
         </div>
     </main>
+
 </body>
 </html>

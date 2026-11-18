@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "db.php";
@@ -9,6 +8,7 @@ if (isset($_SESSION["user_id"])) {
 }
 
 $error = "";
+$email = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
@@ -18,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $user = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
 
     if ($user && password_verify($password, $user["password"])) {
         session_regenerate_id(true);
@@ -35,33 +36,56 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Student Hub</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/login.css">
+    <title>Hyr - Student Hub</title>
+    <link rel="stylesheet" href="css/login.css?v=2">
 </head>
 <body class="login-page">
-    <div class="login-container">
-        <div class="login-box">
+    <main class="login-container">
+        <section class="login-art" aria-label="Ilustrim akademik">
+            <a class="art-back" href="index.php" aria-label="Kthehu në ballinë">&#8592;</a>
+            <img src="images/login-ilustration.png" alt="Kompjuter, kapelë diplomimi dhe studentë">
+            <div class="art-caption">Gjithçka për studimet, në një vend.</div>
+        </section>
+        <section class="login-box">
             <h1>Student <span>Hub</span></h1>
+            <p class="login-kicker">PORTALI I STUDENTËVE</p>
             <h2>Mirë se erdhe!</h2>
-            <p>Hyr në llogarinë tënde akademike</p>
+            <p class="login-description">Hyr në llogarinë tënde akademike</p>
 
             <?php if ($error): ?>
-                <div class="login-error"><?= htmlspecialchars($error) ?></div>
+                <div class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>
 
             <form method="POST">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Shkruaj emailin" required>
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" placeholder="Shkruaj emailin" autocomplete="username" required>
 
                 <label for="password">Fjalëkalimi</label>
-                <input type="password" id="password" name="password" placeholder="Shkruaj fjalëkalimin" required>
+                <div class="password-field">
+                    <input type="password" id="password" name="password" placeholder="Shkruaj fjalëkalimin" autocomplete="current-password" required>
+                    <button class="toggle-password" type="button" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                </div>
+                <button class="submit-btn" type="submit">Hyr në platformë</button>
+</form>
 
-                <button type="submit">Hyr në platformë</button>
-            </form>
+<p class="signup-link">
+    Nuk ke llogari?
+    <a href="signup.php">Sign Up</a>
+</p>
 
-            <a href="index.php" class="back-link">Kthehu në ballinë</a>
-        </div>
-    </div>
+<a href="index.php" class="back-link">Kthehu në ballinë</a>
+            </section>
+    </main>
+    <script>
+        const toggle = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('password');
+        toggle.addEventListener('click', () => {
+            const showing = passwordInput.type === 'password';
+            passwordInput.type = showing ? 'text' : 'password';
+            toggle.textContent = showing ? 'Fshih' : 'Shfaq';
+            toggle.setAttribute('aria-pressed', String(showing));
+            toggle.setAttribute('aria-label', showing ? 'Fshih fjalëkalimin' : 'Shfaq fjalëkalimin');
+        });
+    </script>
 </body>
 </html>
