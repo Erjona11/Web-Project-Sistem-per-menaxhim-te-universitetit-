@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . "/../Raporti 3/db.php";
 
 if (isset($_SESSION["user_id"])) {
-    header("Location: dashboard.php");
+    header("Location: ../Raporti%203/dashboard.php");
     exit;
 }
 
