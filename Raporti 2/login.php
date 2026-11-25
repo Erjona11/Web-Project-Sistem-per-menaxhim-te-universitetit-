@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "db.php";
+require_once __DIR__ . "/../Raporti 3/db.php";
 
 if (isset($_SESSION["user_id"])) {
     header("Location: dashboard.php");
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         session_regenerate_id(true);
         $_SESSION["user_id"] = $user["user_id"];
         $_SESSION["role"] = $user["role"];
-        header("Location: dashboard.php");
+        header("Location: ../Raporti%203/dashboard.php");
         exit;
     }
 
@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <p class="signup-link">
     Nuk ke llogari?
-    <a href="signup.php">Sign Up</a>
+    <a href="../Raporti%203/signup.php">Sign Up</a>
 </p>
 
 <a href="index.php" class="back-link">Kthehu në ballinë</a>

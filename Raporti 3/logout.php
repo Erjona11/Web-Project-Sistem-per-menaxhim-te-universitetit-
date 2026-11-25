@@ -3,5 +3,5 @@
 session_start();
 $_SESSION = [];
 session_destroy();
-header("Location: login.php");
+header("Location: ../Raporti%202/login.php");
 exit;

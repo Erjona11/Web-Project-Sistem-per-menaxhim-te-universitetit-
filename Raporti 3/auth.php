@@ -10,7 +10,7 @@ require_once __DIR__ . "/db.php";
 
 // Kontrollon nëse përdoruesi është kyçur.
 if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
+    header("Location: ../Raporti%202/login.php");
     exit;
 }
 

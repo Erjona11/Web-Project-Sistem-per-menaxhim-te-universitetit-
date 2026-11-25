@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt->close();
 
             if ($updated === 1) {
-                header("Location: login.php?registered=1");
+                header("Location: ../Raporti%202/login.php?registered=1");
                 exit;
             }
 
@@ -67,15 +67,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Regjistrohu - Student Hub</title>
-    <link rel="stylesheet" href="css/signup.css?v=4">
+    <link rel="stylesheet" href="../Raporti%202/css/signup.css?v=4">
 </head>
 <body>
 
 <main class="signup-container">
 
     <section class="signup-art">
-        <a href="login.php" class="art-back">&#8592;</a>
-        <img src="images/login-ilustration.png" alt="Student Hub">
+        <a href="../Raporti%202/login.php" class="art-back">&#8592;</a>
+        <img src="../Raporti%202/images/login-ilustration.png" alt="Student Hub">
     </section>
 
     <section class="signup-box">
@@ -126,10 +126,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <p class="signin-text">
             Ke tashmë llogari?
-            <a href="login.php">Sign In</a>
+            <a href="../Raporti%202/login.php">Sign In</a>
         </p>
 
-        <a href="index.php" class="back-link">
+        <a href="../Raporti%202/index.php" class="back-link"></a>
             Kthehu në ballinë
         </a>
 

@@ -250,7 +250,7 @@ foreach ($contacts as $contact) {
 
     <title>Mesazhet - Student Hub</title>
 
-    <link rel="stylesheet" href="css/messages.css?v=6">
+    <link rel="stylesheet" href="../Raporti%202/css/messages.css?v=6">
 </head>
 
 <body>
