@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Student Hub - Universiteti Ukshin Hoti</title>
-
+    <title>Universiteti Ukshin Hoti</title>
     <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 
@@ -57,10 +55,6 @@
         <div class="hero-content">
 
             <p class="welcome">MIRË SE VINI NË</p>
-
-            <h1>
-                Student <span>Hub</span>
-            </h1>
 
             <p class="hero-text">
                 Platforma juaj akademike për menaxhimin e orarit,
