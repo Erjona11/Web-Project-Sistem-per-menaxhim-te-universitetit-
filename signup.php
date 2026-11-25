@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Regjistrohu - Student Hub</title>
-    <link rel="stylesheet" href="css/signup.css?v=3">
+    <link rel="stylesheet" href="css/signup.css?v=4">
 </head>
 <body>
 
@@ -76,9 +76,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <section class="signup-art">
         <a href="login.php" class="art-back">&#8592;</a>
         <img src="images/login-ilustration.png" alt="Student Hub">
-        <div class="art-caption">
-            Fillimi i rrugëtimit tënd akademik.
-        </div>
     </section>
 
     <section class="signup-box">

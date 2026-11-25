@@ -1,4 +1,3 @@
-
 <?php
 require_once "auth.php";
 $error = "";
@@ -99,7 +98,6 @@ $stmt->close();
     <header>
         <nav class="navbar">
             <div class="logo">
-                <span>Student</span> Hub
             </div>
             <a href="dashboard.php" class="login-btn">Kthehu</a>
         </nav>

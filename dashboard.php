@@ -61,12 +61,13 @@ $title = $roles[$role] ?? "Përdorues";
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="logo"><span>Student</span> Hub</div>
-            <a href="logout.php" class="login-btn">Dil</a>
-        </nav>
-    </header>
+  <header>
+    <nav class="navbar" style="display: flex !important; justify-content: flex-end !important;">
+        <a href="dashboard.php" class="login-btn" style="margin-left: auto !important;">
+            Dil
+        </a>
+    </nav>
+</header>
 
     <main class="dashboard">
         <h1>Përshëndetje <?= htmlspecialchars($title) ?>!</h1>

@@ -105,13 +105,14 @@ $stmt->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detyrat - Student Hub</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/dashboard.css?v=6">
 </head>
 <body>
 <header>
-    <nav class="navbar">
-        <div class="logo"><span>Student</span> Hub</div>
-        <a href="dashboard.php" class="login-btn">Kthehu</a>
+    <nav class="navbar" style="display: flex !important; justify-content: flex-end !important;">
+        <a href="dashboard.php" class="login-btn" style="margin-left: auto !important;">
+            Kthehu
+        </a>
     </nav>
 </header>
 <main class="dashboard">
