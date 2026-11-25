@@ -16,11 +16,16 @@
     margin-bottom: 40px;
 }
 
+/* Organizimi i kartelave */
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    margin-top: 25px;
 }
+
+/* Dizajni i kartelave */
 
 .dashboard-card {
     background: #ffffff;
@@ -28,21 +33,171 @@
     border-radius: 14px;
     border: 1px solid #e2e8f0;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+    text-decoration: none;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card:hover {
+    border-color: #eb259f;
+    box-shadow: 0 8px 25px rgba(235, 37, 159, 0.10);
+}
+
+a.dashboard-card:hover {
+    transform: translateY(-4px);
 }
 
 .dashboard-card h3 {
     color: #eb259f;
     margin-bottom: 12px;
+    font-size: 20px;
 }
 
 .dashboard-card p {
     color: #64748b;
     font-size: 15px;
+    margin-bottom: 10px;
 }
+
+/* Formularët */
+
+.dashboard-card form {
+    margin-top: 20px;
+}
+
+.dashboard-card form p {
+    margin-bottom: 18px;
+}
+
+.dashboard-card input:not([type="hidden"]),
+.dashboard-card select,
+.dashboard-card textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #dbe0e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+.dashboard-card input:focus,
+.dashboard-card select:focus,
+.dashboard-card textarea:focus {
+    border-color: #eb259f;
+    box-shadow: 0 0 0 3px rgba(235, 37, 159, 0.10);
+}
+
+.dashboard-card textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.dashboard-card select:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+/* Butonat */
+
+.dashboard-card button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    background: #eb259f;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.dashboard-card button:hover {
+    background: #c91d86;
+}
+
+.dashboard-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Butoni për ndryshimin */
+
+.dashboard-card a:not(.login-btn) {
+    color: #eb259f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-card a:not(.login-btn):hover {
+    text-decoration: underline;
+}
+
+/* Butoni për fshirjen */
+
+.dashboard-card form button[onclick] {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.dashboard-card form button[onclick]:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Semestrat */
+
+.semester-panel {
+    background: #ffffff;
+    border: 1px solid #f1c9e2;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.semester-panel summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    color: #eb259f;
+}
+
+.semester-panel[open] {
+    border-color: #eb259f;
+}
+
+/* Mesazhet e suksesit dhe gabimit */
+
+.success-message {
+    padding: 14px 18px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    padding: 14px 18px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
 
 @media (max-width: 800px) {
     .dashboard-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard h1 {
+        font-size: 30px;
     }
 }
 
@@ -50,4 +205,66 @@
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
+
+    .dashboard {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard h1 {
+        font-size: 26px;
+    }
+}
+ .academic-form {
+    max-width: 600px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin: 20px 0;
+}
+
+.academic-form input:not([type="hidden"]),
+.academic-form textarea,
+.academic-form select {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dbe0e8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.academic-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.academic-form input:focus,
+.academic-form textarea:focus,
+.academic-form select:focus {
+    border-color: #eb259f;
+}
+
+.academic-form button {
+    background: #eb259f;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.academic-form button:hover {
+    background: #c91d86;
 }

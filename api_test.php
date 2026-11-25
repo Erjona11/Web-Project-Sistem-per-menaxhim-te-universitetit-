@@ -12,14 +12,13 @@ require_once "auth.php";
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <span>Student</span> Hub
-            </div>
-            <a href="dashboard.php" class="login-btn">Kthehu</a>
-        </nav>
-    </header>
+<header>
+    <nav class="navbar" style="display: flex !important; justify-content: flex-end !important;">
+        <a href="dashboard.php" class="login-btn" style="margin-left: auto !important;">
+            Kthehu
+        </a>
+    </nav>
+</header>
 
     <main class="dashboard">
         <h1>Testimi i API</h1>
@@ -27,37 +26,68 @@ require_once "auth.php";
 
         <div class="dashboard-grid" id="coursesList"></div>
     </main>
+<script>
+    const list = document.getElementById("coursesList");
 
-    <script>
-        fetch("api_courses.php")
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById("coursesList");
+    async function loadCourses() {
 
-                data.courses.forEach(course => {
-                    const card = document.createElement("div");
-                    card.className = "dashboard-card";
+        // Loading State
+        list.textContent = "Duke ngarkuar lëndët...";
 
-                    const title = document.createElement("h3");
-                    title.textContent = course.name;
+        try {
+            const response = await fetch("api_courses.php");
 
-                    const code = document.createElement("p");
-                    code.textContent = "Kodi: " + course.code;
+            if (!response.ok) {
+                throw new Error("Gabim gjatë kërkesës në API.");
+            }
 
-                    const credits = document.createElement("p");
-                    credits.textContent = "ECTS: " + course.credits;
+            const data = await response.json();
 
-                    const semester = document.createElement("p");
-                    semester.textContent = "Semestri: " + course.semester;
+            if (!data.success || !Array.isArray(data.courses)) {
+                throw new Error("Përgjigjja e API-së nuk është valide.");
+            }
 
-                    card.append(title, code, credits, semester);
-                    list.appendChild(card);
-                });
-            })
-            .catch(error => {
-                console.error("Gabim ne API:", error);
-                document.getElementById("coursesList").textContent = "Nuk u ngarkuan lendet.";
+            list.innerHTML = "";
+
+            // Empty State
+            if (data.courses.length === 0) {
+                list.textContent = "Nuk ka lëndë të regjistruara.";
+                return;
+            }
+
+            // Success State
+            data.courses.forEach(course => {
+
+                const card = document.createElement("div");
+                card.className = "dashboard-card";
+
+                const title = document.createElement("h3");
+                title.textContent = course.name;
+
+                const code = document.createElement("p");
+                code.textContent = "Kodi: " + course.code;
+
+                const credits = document.createElement("p");
+                credits.textContent = "ECTS: " + course.credits;
+
+                const semester = document.createElement("p");
+                semester.textContent = "Semestri: " + course.semester;
+
+                card.append(title, code, credits, semester);
+                list.appendChild(card);
             });
-    </script>
+
+        } catch (error) {
+
+            // Error State
+            console.error("Gabim në API:", error);
+
+            list.textContent =
+                "Lëndët nuk u ngarkuan. Ju lutemi provoni përsëri.";
+        }
+    }
+
+    loadCourses();
+</script>
 </body>
 </html>

@@ -25,6 +25,8 @@ $allowedIds = array_map("intval", array_column($myCourses, "course_id"));
 $canManage = in_array($role, ["profesor", "admin"], true);
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $canManage) {
+    verifyCsrf();
+    $action = $_POST["action"] ?? "";
     $action = $_POST["action"] ?? "";
     $id = (int)($_POST["id"] ?? 0);
     $courseId = (int)($_POST["course_id"] ?? 0);
@@ -105,7 +107,7 @@ $stmt->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detyrat - Student Hub</title>
     <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/dashboard.css?v=6">
+<link rel="stylesheet" href="css/dashboard.css?v=10">
 </head>
 <body>
 <header>
@@ -121,7 +123,9 @@ $stmt->close();
     <?php if ($message): ?><p><?= e($message) ?></p><?php endif; ?>
 
     <?php if ($canManage): ?>
-        <div class="dashboard-card" style="margin-bottom:25px;">
+        <form method="POST" class="academic-form">
+            <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+            <input type="hidden" name="action" value="save">
             <h3><?= $edit ? "Ndrysho detyren" : "Shto detyre" ?></h3>
             <form method="POST">
                 <input type="hidden" name="action" value="save">
@@ -139,7 +143,7 @@ $stmt->close();
                     </select>
                 </p>
                 <p><input type="date" name="deadline" value="<?= e($edit["deadline"] ?? "") ?>"></p>
-                <button type="submit" class="login-btn">Ruaj</button>
+                <button type="submit" class="login-btn">Ruaj Detyren</button>
             </form>
         </div>
     <?php endif; ?>
@@ -149,7 +153,9 @@ $stmt->close();
             <div class="dashboard-card">
                 <h3><?= e($assignment["title"]) ?></h3>
                 <p>Lenda: <?= e($assignment["course_name"]) ?></p>
-                <p><?= e($assignment["description"] ?? "") ?></p>
+                <form method="POST" style="margin-top:10px;">
+                <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+                <input type="hidden" name="action" value="delete">
                 <p>Afati: <?= e($assignment["deadline"] ?? "Pa afat") ?></p>
                 <?php if ($canManage): ?>
                     <a href="assignments.php?edit=<?= (int)$assignment["assignment_id"] ?>">Ndrysho</a>
