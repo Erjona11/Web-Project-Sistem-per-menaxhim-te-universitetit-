@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Regjistrohu - Student Hub</title>
-    <link rel="stylesheet" href="../Raporti%202/css/signup.css?v=4">
+    <link rel="stylesheet" href="../Raporti%202/css/signup.css?v=30">
 </head>
 <body>
 
@@ -75,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <section class="signup-art">
         <a href="../Raporti%202/login.php" class="art-back">&#8592;</a>
-        <img src="../Raporti%202/images/login-ilustration.png" alt="Student Hub">
+        <img src="../Raporti%202/images/login-purple.png" alt="Student Hub">
     </section>
 
     <section class="signup-box">
@@ -130,9 +130,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </p>
 
         <a href="../Raporti%202/index.php" class="back-link"></a>
-            Kthehu në ballinë
-        </a>
-
+    Kthehu në ballinë
+</a>
     </section>
 
 </main>

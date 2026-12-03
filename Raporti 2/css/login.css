@@ -10,9 +10,9 @@ body.login-page {
     justify-content: center;
     align-items: center;
     padding: 32px 18px;
-    background: linear-gradient(130deg, #e8f6ff, #d7eefa);
+    background: linear-gradient(130deg, #f5eff6, #e5c9eb);
     font-family: Arial, Helvetica, sans-serif;
-    color: #142039;
+    color: #261b30;
 }
 
 .login-container {
@@ -23,7 +23,7 @@ body.login-page {
     background: #ffffff;
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 18px 55px rgba(32, 76, 116, 0.15);
+    box-shadow: 0 18px 55px rgba(104, 67, 111, 0.18);
 }
 
 .login-art {
@@ -34,7 +34,7 @@ body.login-page {
     padding: 0;
     margin: 0;
     overflow: hidden;
-    background: #edf8ff;
+    background: #f5eff6;
 }
 
 .login-art img {
@@ -54,7 +54,7 @@ body.login-page {
     top: 25px;
     left: 25px;
     z-index: 3;
-    color: #142039;
+    color: #261b30;
     font-size: 30px;
 }
 
@@ -66,7 +66,7 @@ body.login-page {
     margin-top: 12px;
     font-size: 16px;
     font-weight: 600;
-    color: #455977;
+    color: #68436f;
     text-align: center;
 }
 
@@ -91,12 +91,12 @@ body.login-page {
 }
 
 .login-box h1 span {
-    color: #eb259f;
+    color: #68436f;
 }
 
 .login-kicker {
     text-align: center;
-    color: #eb259f;
+    color: #68436f;
     letter-spacing: 1.5px;
     font-size: 11px;
     font-weight: 700;
@@ -112,7 +112,7 @@ body.login-page {
 .login-description {
     text-align: center;
     font-size: 14px;
-    color: #718096;
+    color: #75647d;
     margin: 0 0 30px;
 }
 
@@ -130,18 +130,18 @@ body.login-page {
 .login-box input {
     width: 100%;
     padding: 14px 15px;
-    border: 1px solid #d3dbe5;
+    border: 1px solid #e5c9eb;
     border-radius: 7px;
-    background: #f7faff;
-    color: #142039;
+    background: #f5eff6;
+    color: #261b30;
     font-size: 14px;
     outline: none;
     margin-bottom: 21px;
 }
 
 .login-box input:focus {
-    border-color: #eb259f;
-    box-shadow: 0 0 0 3px rgba(235, 37, 159, 0.10);
+    border-color: #68436f;
+    box-shadow: 0 0 0 3px rgba(104, 67, 111, 0.15);
 }
 
 .password-field {
@@ -158,7 +158,7 @@ body.login-page {
     right: 9px;
     border: none;
     background: transparent;
-    color: #bd2586;
+    color: #68436f;
     font-size: 13px;
     cursor: pointer;
     padding: 5px;
@@ -167,7 +167,7 @@ body.login-page {
 .submit-btn {
     border: none;
     border-radius: 7px;
-    background: #eb259f;
+    background: #68436f;
     color: #ffffff;
     font-weight: 700;
     font-size: 15px;
@@ -177,13 +177,13 @@ body.login-page {
 }
 
 .submit-btn:hover {
-    background: #d11d8a;
+    background: #523459;
 }
 
 .back-link {
     text-align: center;
     margin-top: 24px;
-    color: #eb259f;
+    color: #68436f;
     font-size: 14px;
     text-decoration: none;
 }
@@ -234,15 +234,19 @@ body.login-page {
     text-align: center;
     margin-top: 20px;
     font-size: 14px;
-    color: #64748b;
+    color: #75647d;
 }
 
 .signup-link a {
-    color: #eb259f;
+    color: #68436f;
     font-weight: bold;
     text-decoration: none;
 }
 
 .signup-link a:hover {
     text-decoration: underline;
+}
+.login-box input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #f5eff6 inset;
+    -webkit-text-fill-color: #261b30;
 }

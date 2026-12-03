@@ -125,7 +125,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 if ($role === "student") {
 
-    $sql = "SELECT c.name AS course_name, g.grade, g.exam_date
+    $sql = "SELECT c.name AS course_name, c.credits, c.semester, g.grade, g.exam_date
             FROM grades g
             INNER JOIN courses c ON g.course_id = c.course_id
             INNER JOIN students s ON g.student_id = s.student_id
@@ -164,6 +164,37 @@ if ($role === "student") {
 $stmt->execute();
 $grades = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
+$totalGrades = count($grades);
+$passedGrades = 0;
+$earnedCredits = 0;
+$gradeSum = 0;
+
+$distribution = [
+    5 => 0,
+    6 => 0,
+    7 => 0,
+    8 => 0,
+    9 => 0,
+    10 => 0
+];
+
+foreach ($grades as $item) {
+    $gradeValue = (int)$item["grade"];
+
+    if ($gradeValue >= 6) {
+        $passedGrades++;
+        $earnedCredits += (int)($item["credits"] ?? 0);
+        $gradeSum += $gradeValue;
+    }
+
+    if (isset($distribution[$gradeValue])) {
+        $distribution[$gradeValue]++;
+    }
+}
+
+$average = $passedGrades > 0
+    ? number_format($gradeSum / $passedGrades, 2)
+    : "0.00";
 ?>
 
 <!DOCTYPE html>
@@ -174,96 +205,384 @@ $stmt->close();
     <title>Notat - Student Hub</title>
     <link rel="stylesheet" href="../Raporti%202/css/style.css">
     <link rel="stylesheet" href="../Raporti%202/css/dashboard.css?v=11">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../Raporti%202/css/grades.css?v=1">
 </head>
 
 <body>
+<?php if ($role === "student"): ?>
 
-<header>
-    <nav class="navbar" style="display:flex; justify-content:flex-end;">
-        <a href="dashboard.php" class="login-btn">Kthehu</a>
-    </nav>
-</header>
+<div class="grades-layout">
 
-<main class="dashboard">
+    <aside class="grades-sidebar">
+
+        <div class="grades-brand">
+            <div class="grades-logo">U</div>
+            <div>
+                <h2>Student Hub</h2>
+                <p>Portali i Studentëve</p>
+            </div>
+        </div>
+
+        <nav class="grades-navigation">
+
+            <a href="dashboard.php">
+                <i class="fa-solid fa-house"></i>
+                Ballina
+            </a>
+
+            <a href="courses.php">
+                <i class="fa-solid fa-book-open"></i>
+                Lëndët
+            </a>
+
+            <a href="assignments.php">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Detyrat
+            </a>
+
+            <a href="grades.php" class="active">
+                <i class="fa-solid fa-chart-column"></i>
+                Notat
+            </a>
+
+            <a href="messages.php">
+                <i class="fa-solid fa-comment-dots"></i>
+                Mesazhet
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="grades-main">
+
+        <div class="grades-topbar">
+
+            <div>
+                <a href="dashboard.php">Ballina</a>
+                <i class="fa-solid fa-angle-right"></i>
+                <strong>Notat</strong>
+            </div>
+
+            <a href="dashboard.php">
+                <i class="fa-solid fa-arrow-left"></i>
+                Kthehu
+            </a>
+
+        </div>
+
+        <section class="grades-banner">
+
+            <div>
+                <span>STUDENT HUB / AKADEMIA</span>
+                <h1>Notat e mia</h1>
+                <p>Kontrollo rezultatet dhe ndiq progresin tënd akademik.</p>
+            </div>
+
+            <div class="grades-banner-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+        </section>
+
+        <section class="grades-stats">
+
+            <div class="grades-stat">
+                <div class="grades-stat-icon">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+                <div>
+                    <p>Mesatarja</p>
+                    <h2><?= e($average) ?></h2>
+                </div>
+            </div>
+
+            <div class="grades-stat">
+                <div class="grades-stat-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div>
+                    <p>Provime të vlerësuara</p>
+                    <h2><?= $totalGrades ?></h2>
+                </div>
+            </div>
+
+            <div class="grades-stat">
+                <div class="grades-stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Provime të kaluara</p>
+                    <h2><?= $passedGrades ?></h2>
+                </div>
+            </div>
+
+            <div class="grades-stat">
+                <div class="grades-stat-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <p>Kredi të fituara</p>
+                    <h2><?= $earnedCredits ?> ECTS</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="grades-content">
+
+            <div class="grades-panel">
+
+                <div class="grades-panel-heading">
+
+                    <div>
+                        <h2>Rezultatet akademike</h2>
+                        <p>Lista e notave të regjistruara.</p>
+                    </div>
+
+                    <div class="grades-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search"
+                               id="gradeSearch"
+                               placeholder="Kërko një lëndë..."
+                               aria-label="Kërko një lëndë">
+                    </div>
+
+                </div>
+
+                <div class="grades-table-wrapper">
+
+                    <table class="grades-table">
+
+                        <thead>
+                            <tr>
+                                <th>Lënda</th>
+                                <th>Semestri</th>
+                                <th>ECTS</th>
+                                <th>Nota</th>
+                                <th>Data</th>
+                                <th>Statusi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="gradesTableBody">
+
+                            <?php foreach ($grades as $item): ?>
+
+                                <tr>
+
+                                    <td>
+                                        <div class="grades-course">
+                                            <i class="fa-solid fa-book"></i>
+                                            <?= e($item["course_name"]) ?>
+                                        </div>
+                                    </td>
+
+                                    <td><?= e($item["semester"]) ?></td>
+
+                                    <td><?= e($item["credits"]) ?></td>
+
+                                    <td>
+                                        <span class="grade-number">
+                                            <?= (int)$item["grade"] ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <?= !empty($item["exam_date"])
+                                            ? date("d.m.Y", strtotime($item["exam_date"]))
+                                            : "-" ?>
+                                    </td>
+
+                                    <td>
+                                        <?php if ($item["grade"] >= 6): ?>
+
+                                            <span class="grade-passed">
+                                                Kaluar
+                                            </span>
+
+                                        <?php else: ?>
+
+                                            <span class="grade-failed">
+                                                Pakaluar
+                                            </span>
+
+                                        <?php endif; ?>
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <?php if (empty($grades)): ?>
+
+                    <div class="grades-empty">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                        <p>Nuk ka nota të regjistruara.</p>
+                    </div>
+
+                <?php endif; ?>
+
+                <p id="gradesNoResults" hidden>
+                    Nuk u gjet asnjë lëndë.
+                </p>
+
+            </div>
+
+            <div class="grades-panel grades-chart-panel">
+
+                <h2>Shpërndarja e notave</h2>
+                <p>Pasqyra e rezultateve akademike.</p>
+
+                <div class="grades-chart">
+
+                    <?php foreach ($distribution as $number => $count): ?>
+
+                        <div class="grades-chart-row">
+
+                            <span><?= $number ?></span>
+
+                            <div class="grades-chart-track">
+
+                                <div class="grades-chart-fill"
+                                     style="width: <?= $totalGrades > 0
+                                         ? ($count / $totalGrades) * 100
+                                         : 0 ?>%">
+                                </div>
+
+                            </div>
+
+                            <strong><?= $count ?></strong>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+                <div class="grades-average">
+
+                    <div class="grades-average-circle">
+                        <?= e($average) ?>
+                    </div>
+
+                    <div>
+                        <h3>Mesatarja akademike</h3>
+                        <p>Nga nota maksimale 10.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const gradeSearch = document.getElementById("gradeSearch");
+const gradeRows = document.querySelectorAll("#gradesTableBody tr");
+const noResults = document.getElementById("gradesNoResults");
+
+gradeSearch.addEventListener("input", function () {
+    const value = this.value.toLowerCase().trim();
+    let visible = 0;
+
+    gradeRows.forEach(row => {
+        const match = row.cells[0].textContent.toLowerCase().includes(value);
+
+        row.hidden = !match;
+
+        if (match) {
+            visible++;
+        }
+    });
+
+    noResults.hidden = visible > 0 || value === "";
+});
+</script>
+
+<?php else: ?>
+
+<div class="dashboard-container">
+
+    <a href="dashboard.php" class="logout-btn">
+        Kthehu
+    </a>
 
     <h1>Menaxhimi i notave</h1>
 
     <?php if ($error): ?>
-        <p><?= e($error) ?></p>
+        <p class="error-message"><?= e($error) ?></p>
     <?php endif; ?>
 
     <?php if ($message): ?>
-        <p><?= e($message) ?></p>
+        <p class="success-message"><?= e($message) ?></p>
     <?php endif; ?>
 
-<?php if ($canManage): ?>
+    <form method="POST">
 
-    <div>
+        <input type="hidden" name="csrf_token"
+               value="<?= e($_SESSION["csrf_token"] ?? "") ?>">
 
-        <form method="POST" class="academic-form">
+        <label for="course_id">Lënda</label>
 
-                <input type="hidden" name="csrf_token"
-                       value="<?= e(csrfToken()) ?>">
+        <select name="course_id" id="course_id" required>
+            <option value="">Zgjidh lëndën</option>
 
-                <p>
-                    <select name="course_id" id="gradeCourse" required>
+            <?php foreach ($courses as $course): ?>
+                <option value="<?= $course["course_id"] ?>">
+                    <?= e($course["name"]) ?>
+                </option>
+            <?php endforeach; ?>
 
-                        <option value="">Zgjedh lëndën</option>
+        </select>
 
-                        <?php foreach ($courses as $course): ?>
+        <label for="student_id">Studenti</label>
 
-                            <option value="<?= e($course["course_id"]) ?>">
-                                <?= e($course["name"]) ?>
-                            </option>
+        <select name="student_id" id="student_id" required>
+            <option value="">Zgjidh studentin</option>
 
-                        <?php endforeach; ?>
+            <?php foreach ($students as $student): ?>
+                <option
+                    value="<?= $student["student_id"] ?>"
+                    data-course="<?= $student["course_id"] ?>">
+                    <?= e($student["first_name"] . " " . $student["last_name"]) ?>
+                </option>
+            <?php endforeach; ?>
 
-                    </select>
-                </p>
+        </select>
 
-                <p>
-                    <select name="student_id" id="gradeStudent" required>
+        <label for="grade">Nota</label>
 
-                        <option value="">Zgjedh studentin</option>
+        <select name="grade" id="grade" required>
 
-                        <?php foreach ($students as $student): ?>
+            <option value="">Zgjidh notën</option>
 
-                            <?php if (in_array((int)$student["course_id"], $allowedIds, true)): ?>
+            <?php for ($i = 5; $i <= 10; $i++): ?>
+                <option value="<?= $i ?>">
+                    <?= $i ?>
+                </option>
+            <?php endfor; ?>
 
-                                <option
-                                    data-course="<?= e($student["course_id"]) ?>"
-                                    value="<?= e($student["student_id"]) ?>">
+        </select>
 
-                                    <?= e($student["first_name"] . " " . $student["last_name"]) ?>
+        <button type="submit" class="submit-btn">
+            Ruaj notën
+        </button>
 
-                                </option>
+    </form>
 
-                            <?php endif; ?>
-
-                        <?php endforeach; ?>
-
-                    </select>
-                </p>
-
-                <p>
-                    <input type="number"
-                           name="grade"
-                           min="5"
-                           max="10"
-                           step="1"
-                           placeholder="Nota"
-                           required>
-                </p>
-
-                <button type="submit" class="login-btn">
-                    Ruaj notën
-                </button>
-
-            </form>
-
-        </div>
-
-    <?php endif; ?>
+    <h2>Notat e regjistruara</h2>
 
     <div class="dashboard-grid">
 
@@ -273,60 +592,52 @@ $stmt->close();
 
                 <h3><?= e($item["course_name"]) ?></h3>
 
-                <?php if ($canManage): ?>
-
-                    <p>
-                        Studenti:
-                        <?= e($item["first_name"] . " " . $item["last_name"]) ?>
-                    </p>
-
-                <?php endif; ?>
+                <p>
+                    Studenti:
+                    <?= e($item["first_name"] . " " . $item["last_name"]) ?>
+                </p>
 
                 <p>Nota: <?= e($item["grade"]) ?></p>
-                <p>Data: <?= e($item["exam_date"] ?? "-") ?></p>
+
+                <p>Data: <?= e($item["exam_date"]) ?></p>
 
             </div>
 
         <?php endforeach; ?>
 
+        <?php if (empty($grades)): ?>
+            <p>Nuk ka nota të regjistruara.</p>
+        <?php endif; ?>
+
     </div>
 
-    <?php if (empty($grades)): ?>
-        <p>Nuk ka nota të regjistruara.</p>
-    <?php endif; ?>
-
-</main>
+</div>
 
 <script>
+const courseSelect = document.getElementById("course_id");
+const studentSelect = document.getElementById("student_id");
+const studentOptions = Array.from(studentSelect.options);
 
-const course = document.getElementById("gradeCourse");
-const student = document.getElementById("gradeStudent");
+function filterStudents() {
+    const courseId = courseSelect.value;
 
-if (course && student) {
+    studentSelect.innerHTML = "";
 
-    const options = Array.from(student.options).slice(1);
+    studentOptions.forEach(option => {
+        if (option.value === "" || option.dataset.course === courseId) {
+            studentSelect.appendChild(option.cloneNode(true));
+        }
+    });
 
-    function filterStudents() {
-
-        student.replaceChildren(
-            new Option("Zgjedh studentin", "")
-        );
-
-        options
-            .filter(option => option.dataset.course === course.value)
-            .forEach(option => {
-                student.appendChild(option.cloneNode(true));
-            });
-
-        student.disabled = !course.value;
-    }
-
-    course.addEventListener("change", filterStudents);
-
-    filterStudents();
+    studentSelect.value = "";
 }
 
+courseSelect.addEventListener("change", filterStudents);
+
+filterStudents();
 </script>
+
+<?php endif; ?>
 
 </body>
 </html>

@@ -37,13 +37,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hyr - Student Hub</title>
-    <link rel="stylesheet" href="css/login.css?v=2">
+    <link rel="stylesheet" href="css/login.css?v=3">
 </head>
 <body class="login-page">
     <main class="login-container">
         <section class="login-art" aria-label="Ilustrim akademik">
             <a class="art-back" href="index.php" aria-label="Kthehu në ballinë">&#8592;</a>
-            <img src="images/login-ilustration.png" alt="Kompjuter, kapelë diplomimi dhe studentë">
+            <img src="images/login-purple.png" alt="Kompjuter, kapelë diplomimi dhe studentë">
             <div class="art-caption">Gjithçka për studimet, në një vend.</div>
         </section>
         <section class="login-box">

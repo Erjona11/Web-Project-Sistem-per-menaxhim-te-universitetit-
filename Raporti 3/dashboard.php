@@ -1,221 +1,554 @@
-
 <?php
 require_once "auth.php";
 
+date_default_timezone_set("Europe/Belgrade");
+
+function dashboardQuery($sql, $types = "", ...$params) {
+    global $conn;
+
+    $stmt = $conn->prepare($sql);
+
+    if ($types !== "") {
+        $stmt->bind_param($types, ...$params);
+    }
+
+    $stmt->execute();
+    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+
+    return $rows;
+}
+
+$name = "Administrator";
+$studentId = 0;
+$professorId = 0;
+
+if ($role === "student") {
+    $person = dashboardQuery(
+        "SELECT student_id, first_name FROM students WHERE user_id = ?",
+        "i", $userId
+    )[0] ?? [];
+
+    $name = $person["first_name"] ?? "Student";
+    $studentId = (int) ($person["student_id"] ?? 0);
+
+} elseif ($role === "profesor") {
+    $person = dashboardQuery(
+        "SELECT professor_id, first_name FROM professors WHERE user_id = ?",
+        "i", $userId
+    )[0] ?? [];
+
+    $name = $person["first_name"] ?? "Profesor";
+    $professorId = (int) ($person["professor_id"] ?? 0);
+}
+
+$days = [
+    "Monday" => "E hënë",
+    "Tuesday" => "E martë",
+    "Wednesday" => "E mërkurë",
+    "Thursday" => "E enjte",
+    "Friday" => "E premte",
+    "Saturday" => "E shtunë",
+    "Sunday" => "E diel"
+];
+
+$months = [
+    1 => "Janar", 2 => "Shkurt", 3 => "Mars",
+    4 => "Prill", 5 => "Maj", 6 => "Qershor",
+    7 => "Korrik", 8 => "Gusht", 9 => "Shtator",
+    10 => "Tetor", 11 => "Nëntor", 12 => "Dhjetor"
+];
+
+$today = date("l");
+$dateText = date("j") . " " . $months[(int) date("n")] . " " . date("Y");
+
+$announcement = dashboardQuery(
+    "SELECT title, content FROM announcements
+     ORDER BY created_at DESC LIMIT 1"
+)[0] ?? null;
+
+$unread = dashboardQuery(
+    "SELECT COUNT(*) AS total FROM messages
+     WHERE receiver_id = ? AND is_read = 0",
+    "i", $userId
+)[0]["total"] ?? 0;
+
+$schedule = [];
+$assignments = [];
+$totalCourses = 0;
+$passed = 0;
+$credits = 0;
+$totalCredits = 0;
+$average = null;
+$progress = 0;
+
 if ($role === "student") {
 
-    $stmt = $conn->prepare(
-        "SELECT first_name, last_name
-         FROM students
-         WHERE user_id = ?"
+    $results = dashboardQuery(
+        "SELECT c.course_id, c.credits, g.grade
+         FROM courses c
+         INNER JOIN enrollments en ON en.course_id = c.course_id
+         LEFT JOIN grades g ON g.grade_id = (
+             SELECT g2.grade_id FROM grades g2
+             WHERE g2.student_id = en.student_id
+             AND g2.course_id = c.course_id
+             ORDER BY g2.exam_date DESC, g2.grade_id DESC
+             LIMIT 1
+         )
+         WHERE en.student_id = ?",
+        "i", $studentId
+    );
+
+    $totalCourses = count($results);
+    $validGrades = [];
+
+    foreach ($results as $result) {
+        $totalCredits += (int) $result["credits"];
+
+        if ($result["grade"] >= 6 && $result["grade"] <= 10) {
+            $passed++;
+            $credits += (int) $result["credits"];
+            $validGrades[] = (float) $result["grade"];
+        }
+    }
+
+    if (count($validGrades) > 0) {
+        $average = array_sum($validGrades) / count($validGrades);
+    }
+
+    if ($totalCourses > 0) {
+        $progress = round($passed / $totalCourses * 100);
+    }
+
+    $schedule = dashboardQuery(
+        "SELECT c.name, s.start_time, s.end_time, s.room
+         FROM schedule s
+         INNER JOIN courses c ON c.course_id = s.course_id
+         INNER JOIN enrollments en ON en.course_id = c.course_id
+         WHERE en.student_id = ? AND s.day_of_week = ?
+         ORDER BY s.start_time LIMIT 3",
+        "is", $studentId, $today
+    );
+
+    $assignments = dashboardQuery(
+        "SELECT a.title, a.deadline, c.name
+         FROM assignments a
+         INNER JOIN courses c ON c.course_id = a.course_id
+         INNER JOIN enrollments en ON en.course_id = c.course_id
+         WHERE en.student_id = ?
+         ORDER BY a.created_at DESC LIMIT 3",
+        "i", $studentId
     );
 
 } elseif ($role === "profesor") {
 
-    $stmt = $conn->prepare(
-        "SELECT first_name, last_name
-         FROM professors
-         WHERE user_id = ?"
+    $schedule = dashboardQuery(
+        "SELECT c.name, s.start_time, s.end_time, s.room
+         FROM schedule s
+         INNER JOIN courses c ON c.course_id = s.course_id
+         WHERE c.professor_id = ? AND s.day_of_week = ?
+         ORDER BY s.start_time LIMIT 3",
+        "is", $professorId, $today
     );
+
+    $assignments = dashboardQuery(
+        "SELECT a.title, a.deadline, c.name
+         FROM assignments a
+         INNER JOIN courses c ON c.course_id = a.course_id
+         WHERE c.professor_id = ?
+         ORDER BY a.created_at DESC LIMIT 3",
+        "i", $professorId
+    );
+
+    $totalCourses = dashboardQuery(
+        "SELECT COUNT(*) AS total FROM courses
+         WHERE professor_id = ?",
+        "i", $professorId
+    )[0]["total"];
 
 } else {
 
-    $stmt = null;
+    $totalCourses = dashboardQuery(
+        "SELECT COUNT(*) AS total FROM courses"
+    )[0]["total"];
 }
 
-$name = "";
-
-if ($stmt) {
-
-    $stmt->bind_param("i", $userId);
-    $stmt->execute();
-
-    $person = $stmt->get_result()->fetch_assoc();
-
-    if ($person) {
-        $name = $person["first_name"] . " " . $person["last_name"];
-    }
-
-    $stmt->close();
-}
-
-$roles = [
-    "student" => "Student",
-    "profesor" => "Profesor",
-    "admin" => "Administrator"
+$menu = [
+    ["Ballina", "fa-house", "dashboard.php"],
+    ["Lëndët", "fa-book-open", "courses.php"],
+    ["Orari", "fa-calendar-days", "schedule.php"],
+    ["Detyrat", "fa-clipboard-list", "assignments.php"],
+    ["Notat", "fa-chart-column", "grades.php"],
+    ["Provimet", "fa-graduation-cap", "exams.php"],
+    ["Materialet", "fa-folder-open", "materials.php"],
+    ["Konsultimet", "fa-users", "consultations.php"],
+    ["Mesazhet", "fa-comment-dots", "messages.php"],
+    ["Aktivitetet", "fa-calendar-check", "activities.php"]
 ];
 
-$title = $roles[$role] ?? "Përdorues";
+if ($role === "admin") {
+    $menu = [
+        ["Ballina", "fa-house", "dashboard.php"],
+        ["Përdoruesit", "fa-users", "users.php"],
+        ["Departamentet", "fa-building", "departments.php"],
+        ["Lëndët", "fa-book-open", "courses.php"]
+    ];
+}
+
+$quickLinks = [
+    ["Lëndët e mia", "Shiko lëndët e regjistruara", "fa-book-open", "courses.php"],
+    ["Notat", "Shiko rezultatet akademike", "fa-chart-column", "grades.php"],
+    ["Provimet", "Kontrollo datat e provimeve", "fa-graduation-cap", "exams.php"],
+    ["Materialet", "Qasje në materialet mësimore", "fa-folder-open", "materials.php"]
+];
+
+if ($role === "profesor") {
+    $quickLinks = [
+        ["Lëndët", "Lëndët që ligjëron", "fa-book-open", "courses.php"],
+        ["Notat", "Menaxho notat", "fa-chart-column", "grades.php"],
+        ["Detyrat", "Menaxho detyrat", "fa-clipboard-list", "assignments.php"],
+        ["Mesazhet", "Komunikimi akademik", "fa-comment-dots", "messages.php"]
+    ];
+}
+
+if ($role === "admin") {
+    $quickLinks = [
+        ["Lëndët", "Lëndët universitare", "fa-book-open", "courses.php"],
+        ["Përdoruesit", "Menaxho llogaritë", "fa-users", "users.php"],
+        ["Departamentet", "Menaxho departamentet", "fa-building", "departments.php"]
+    ];
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="sq">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Paneli - Student Hub</title>
-    
-    <link rel="stylesheet" href="../Raporti%202/css/style.css">
 
-    <link rel="stylesheet" href="../Raporti%202/css/dashboard.css">
+    <link rel="stylesheet" href="../Raporti%202/css/dashboard-home.css?v=1">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header>
+<aside class="sidebar">
 
-    <nav class="navbar" style="display:flex !important; justify-content:flex-end !important;">
+    <a href="dashboard.php" class="sidebar-logo">
+        <div class="brand-symbol">U</div>
 
-        <a href="logout.php" class="login-btn" style="margin-left:auto !important;">
-            Dil
-        </a>
+        <div>
+            <h2>Student Hub</h2>
+            <p>Portali i Studentëve</p>
+        </div>
+    </a>
+
+    <nav class="sidebar-menu">
+
+        <?php foreach ($menu as $item): ?>
+
+            <?php $available = is_file(__DIR__ . "/" . $item[2]); ?>
+
+            <a href="<?= $available ? e($item[2]) : '#' ?>"
+               class="menu-link <?= $item[2] === 'dashboard.php' ? 'active' : '' ?> <?= !$available ? 'unavailable' : '' ?>"
+               <?= !$available ? 'aria-disabled="true" title="Së shpejti"' : '' ?>>
+
+                <i class="fa-solid <?= e($item[1]) ?>"></i>
+
+                <span><?= e($item[0]) ?></span>
+
+                <?php if ($item[2] === "messages.php" && $unread > 0): ?>
+                    <span class="message-count"><?= e($unread) ?></span>
+                <?php endif; ?>
+
+            </a>
+
+        <?php endforeach; ?>
 
     </nav>
 
-</header>
+    <div class="sidebar-image"></div>
 
-<main class="dashboard">
+</aside>
 
-    <h1>Përshëndetje <?= e($title) ?>!</h1>
+<main class="main-panel">
 
-    <p>
-        Mirë se erdhe <?= e($name) ?> në platformën Student Hub.
-    </p>
+    <header class="topbar">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="search"
+                   id="dashboardSearch"
+                   placeholder="Kërko shërbime..."
+                   aria-label="Kërko shërbime">
+        </div>
+
+        <div class="topbar-actions">
+
+            <a href="#notifications" class="notification-btn" aria-label="Njoftimet">
+                <i class="fa-regular fa-bell"></i>
+            </a>
+
+            <a href="logout.php" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Dil
+            </a>
+
+        </div>
+
+    </header>
+
+    <section class="welcome-section">
+
+        <div>
+            <h1>Mirë se vjen, <?= e($name) ?>!</h1>
+            <p>Këtu ke një përmbledhje të aktiviteteve tua akademike.</p>
+        </div>
+
+        <div class="date-box">
+            <i class="fa-regular fa-calendar-days"></i>
+
+            <div>
+                <strong><?= e($days[$today]) ?></strong>
+                <span><?= e($dateText) ?></span>
+            </div>
+        </div>
+
+    </section>
 
     <div class="dashboard-grid">
 
-        <?php if ($role === "student"): ?>
+        <section class="panel announcement-panel" id="notifications">
 
-            <div class="dashboard-card">
+            <div class="announcement-label">
+                <i class="fa-solid fa-bullhorn"></i>
+                Njoftim i rëndësishëm
+            </div>
 
-                <h3>Orari im</h3>
+            <div class="announcement-body">
 
-                <p>Shiko orarin e ligjëratave.</p>
+                <div class="announcement-text">
+
+                    <?php if ($announcement): ?>
+
+                        <h3><?= e($announcement["title"]) ?></h3>
+
+                        <details>
+                            <summary>Shiko detajet</summary>
+                            <p><?= e($announcement["content"]) ?></p>
+                        </details>
+
+                    <?php else: ?>
+
+                        <h3>Nuk ka njoftime të reja.</h3>
+                        <p>Njoftimet akademike do të shfaqen këtu.</p>
+
+                    <?php endif; ?>
+
+                </div>
+
+                <div class="announcement-art">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <i class="fa-solid fa-book"></i>
+                    <i class="fa-solid fa-book"></i>
+                </div>
 
             </div>
 
-            <a href="courses.php" class="dashboard-card">
+        </section>
 
-                <h3>Lëndët e mia</h3>
+        <section class="panel schedule-panel">
 
-                <p>Shiko lëndët e regjistruara.</p>
+            <h2 class="panel-title">
+                <i class="fa-regular fa-calendar-days"></i>
+                Orari i sotëm
+            </h2>
 
-            </a>
+            <?php if (empty($schedule)): ?>
 
-            <a href="assignments.php" class="dashboard-card">
+                <div class="empty-state">
+                    <i class="fa-regular fa-calendar"></i>
+                    <p>Nuk ka ligjërata të regjistruara për sot.</p>
+                </div>
 
-                <h3>Detyrat</h3>
+            <?php else: ?>
 
-                <p>Kontrollo detyrat dhe afatet.</p>
+                <?php foreach ($schedule as $lesson): ?>
 
-            </a>
+                    <div class="schedule-row">
 
-            <a href="grades.php" class="dashboard-card">
+                        <span class="lesson-time">
+                            <?= e(substr($lesson["start_time"], 0, 5)) ?>
+                            –
+                            <?= e(substr($lesson["end_time"], 0, 5)) ?>
+                        </span>
 
-                <h3>Notat e mia</h3>
+                        <div>
+                            <strong><?= e($lesson["name"]) ?></strong>
+                            <small><?= e($lesson["room"] ?? "") ?></small>
+                        </div>
 
-                <p>Shiko rezultatet akademike.</p>
+                    </div>
 
-            </a>
+                <?php endforeach; ?>
 
-            <div class="dashboard-card">
+            <?php endif; ?>
 
-                <h3>Provimet</h3>
+        </section>
 
-                <p>Kontrollo datat e provimeve.</p>
+        <section class="panel progress-panel">
+
+            <h2 class="panel-title">
+                <i class="fa-solid fa-chart-column"></i>
+                <?= $role === "student" ? "Progresi akademik" : "Përmbledhje akademike" ?>
+            </h2>
+
+            <?php if ($role === "student"): ?>
+
+                <div class="progress-content">
+
+                    <div class="progress-circle"
+                         style="--progress: <?= (int) $progress ?>%">
+
+                        <div class="progress-inner">
+                            <?= e($progress) ?>%
+                        </div>
+
+                    </div>
+
+                    <div class="progress-details">
+
+                        <div>
+                            <span>Mesatarja:</span>
+                            <strong><?= $average !== null ? number_format($average, 2) : "—" ?></strong>
+                        </div>
+
+                        <div>
+                            <span>Lëndë të kaluara:</span>
+                            <strong><?= e($passed) ?> / <?= e($totalCourses) ?></strong>
+                        </div>
+
+                        <div>
+                            <span>Kredi të fituara:</span>
+                            <strong><?= e($credits) ?> / <?= e($totalCredits) ?></strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php else: ?>
+
+                <div class="summary-count">
+                    <strong><?= e($totalCourses) ?></strong>
+                    <p>Lëndë akademike</p>
+                </div>
+
+            <?php endif; ?>
+
+        </section>
+
+        <section class="panel assignments-panel">
+
+            <div class="panel-heading">
+
+                <h2 class="panel-title">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Detyrat e fundit
+                </h2>
+
+                <?php if ($role !== "admin"): ?>
+                    <a href="assignments.php" class="view-all">
+                        Shiko të gjitha →
+                    </a>
+                <?php endif; ?>
 
             </div>
 
-        <?php elseif ($role === "profesor"): ?>
+            <?php if (empty($assignments)): ?>
 
-            <a href="courses.php" class="dashboard-card">
+                <div class="empty-state">
+                    <i class="fa-regular fa-clipboard"></i>
+                    <p>Nuk ka detyra për t'u shfaqur.</p>
+                </div>
 
-                <h3>Lëndët</h3>
+            <?php else: ?>
 
-                <p>Shiko lëndët që ligjëron.</p>
+                <?php foreach ($assignments as $assignment): ?>
 
-            </a>
+                    <div class="assignment-row">
 
-            <div class="dashboard-card">
+                        <i class="fa-regular fa-square"></i>
 
-                <h3>Studentët</h3>
+                        <div class="assignment-name">
+                            <strong><?= e($assignment["title"]) ?></strong>
+                            <small><?= e($assignment["name"]) ?></small>
+                        </div>
 
-                <p>Shiko studentët e regjistruar.</p>
+                        <span class="assignment-date">
+                            <?= $assignment["deadline"] ? e(date("d.m", strtotime($assignment["deadline"]))) : "Pa afat" ?>
+                        </span>
 
-            </div>
+                    </div>
 
-            <a href="grades.php" class="dashboard-card">
+                <?php endforeach; ?>
 
-                <h3>Menaxhimi i notave</h3>
+            <?php endif; ?>
 
-                <p>Vendos dhe përditëso notat.</p>
-
-            </a>
-
-            <a href="assignments.php" class="dashboard-card">
-
-                <h3>Detyrat</h3>
-
-                <p>Krijo dhe menaxho detyra.</p>
-
-            </a>
-
-            <div class="dashboard-card">
-
-                <h3>Konsultimet</h3>
-
-                <p>Menaxho konsultimet.</p>
-
-            </div>
-
-        <?php elseif ($role === "admin"): ?>
-
-            <div class="dashboard-card">
-
-                <h3>Përdoruesit</h3>
-
-                <p>Menaxho llogaritë e përdoruesve.</p>
-
-            </div>
-
-            <div class="dashboard-card">
-
-                <h3>Departamentet</h3>
-
-                <p>Menaxho departamentet.</p>
-
-            </div>
-
-            <a href="courses.php" class="dashboard-card">
-
-                <h3>Lëndët</h3>
-
-                <p>Shiko lëndët universitare.</p>
-
-            </a>
-
-        <?php endif; ?>
-
-        <?php if ($role === "student" || $role === "profesor"): ?>
-
-            <a href="messages.php" class="dashboard-card">
-
-                <h3>Mesazhet</h3>
-
-                <p>Shkëmbe mesazhe me studentët dhe profesorët.</p>
-
-            </a>
-
-        <?php endif; ?>
+        </section>
 
     </div>
 
+    <section class="quick-links">
+
+        <?php foreach ($quickLinks as $item): ?>
+
+            <?php $available = is_file(__DIR__ . "/" . $item[3]); ?>
+
+            <a href="<?= $available ? e($item[3]) : '#' ?>"
+               class="quick-card <?= !$available ? 'unavailable' : '' ?>"
+               <?= !$available ? 'aria-disabled="true" title="Së shpejti"' : '' ?>>
+
+                <i class="fa-solid <?= e($item[2]) ?>"></i>
+
+                <div>
+                    <h3><?= e($item[0]) ?></h3>
+                    <p><?= e($item[1]) ?></p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right quick-arrow"></i>
+
+            </a>
+
+        <?php endforeach; ?>
+
+    </section>
+
 </main>
+
+<script>
+    const search = document.getElementById("dashboardSearch");
+
+    search.addEventListener("input", function () {
+        const value = this.value.toLowerCase().trim();
+
+        document.querySelectorAll(".menu-link, .quick-card").forEach(function (item) {
+            item.hidden = !item.textContent.toLowerCase().includes(value);
+        });
+    });
+
+    document.querySelectorAll(".unavailable").forEach(function (item) {
+        item.addEventListener("click", function (event) {
+            event.preventDefault();
+            alert("Ky shërbim do të jetë i disponueshëm së shpejti.");
+        });
+    });
+</script>
 
 </body>
 </html>

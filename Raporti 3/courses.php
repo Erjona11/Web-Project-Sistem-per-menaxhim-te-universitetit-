@@ -53,121 +53,350 @@ while ($row = $result->fetch_assoc()) {
 }
 
 $stmt->close();
-?>
+$totalCourses = count($courses);
+$totalCredits = array_sum(array_column($courses, "credits"));
 
+$semesterCounts = array_fill(1, 6, 0);
+
+foreach ($courses as $course) {
+    $semester = (int)$course["semester"];
+
+    if (isset($semesterCounts[$semester])) {
+        $semesterCounts[$semester]++;
+    }
+}
+
+$pageTitle = $role === "student" ? "Lëndët e mia" : "Lëndët";
+
+$menu = [
+    ["dashboard.php", "fa-house", "Ballina"],
+    ["courses.php", "fa-book-open", "Lëndët"],
+    ["assignments.php", "fa-clipboard-list", "Detyrat"],
+    ["grades.php", "fa-chart-column", "Notat"]
+];
+
+if ($role !== "admin") {
+    $menu[] = ["messages.php", "fa-comment-dots", "Mesazhet"];
+}
+?>
 <!DOCTYPE html>
 <html lang="sq">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Lëndët - Student Hub</title>
-    <link rel="stylesheet" href="../Raporti%202/css/style.css">
-    <link rel="stylesheet" href="../Raporti%202/css/dashboard.css">
-    <style>
 
-        .semester-panel {
-            margin: 18px 0;
-            padding: 18px;
-            border: 1px solid #f1c9e2;
-            border-radius: 12px;
-        }
-
-        .semester-panel summary {
-            cursor: pointer;
-            font-weight: 700;
-            color: #b91678;
-        }
-
-        .semester-panel .dashboard-grid {
-            margin-top: 16px;
-        }
-
-        .semester-panel > p {
-            margin-top: 12px;
-        }
-
-    </style>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../Raporti%202/css/courses.css?v=1">
 </head>
 
 <body>
 
-<header>
+<aside class="sidebar">
 
-    <nav class="navbar" style="display:flex; justify-content:flex-end;">
+    <a href="dashboard.php" class="sidebar-logo">
+        <div class="brand-symbol">U</div>
+        <div>
+            <h2>Student Hub</h2>
+            <p>Portali i Studentëve</p>
+        </div>
+    </a>
 
-        <a href="dashboard.php" class="login-btn">
-            Kthehu
-        </a>
+    <nav class="sidebar-menu">
+
+        <?php foreach ($menu as $item): ?>
+            <a href="<?= e($item[0]) ?>"
+               title="<?= e($item[2]) ?>"
+               aria-label="<?= e($item[2]) ?>"
+               class="menu-link <?= $item[0] === 'courses.php' ? 'active' : '' ?>">
+
+                <i class="fa-solid <?= e($item[1]) ?>"></i>
+                <span><?= e($item[2]) ?></span>
+            </a>
+        <?php endforeach; ?>
 
     </nav>
 
-</header>
+    <div class="sidebar-image"></div>
 
-<main class="dashboard">
+</aside>
 
-    <h1>Lëndët e mia</h1>
+<main class="main-panel">
 
-    <p>Lista e lëndëve të regjistruara në sistem.</p>
+    <div class="topbar">
 
-    <?php for ($semester = 1; $semester <= 6; $semester++): ?>
+        <div class="breadcrumb">
+            <a href="dashboard.php">Ballina</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Lëndët</span>
+        </div>
 
-        <?php
+        <a href="logout.php" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Dil
+        </a>
 
-        $semesterCourses = array_filter(
-            $courses,
-            fn($course) => (int)$course["semester"] === $semester
-        );
+    </div>
 
-        ?>
+    <section class="courses-heading">
 
-        <details class="semester-panel"
-                 <?= $semester === 5 ? "open" : "" ?>>
+        <div class="heading-content">
+            <span class="heading-label">STUDENT HUB / AKADEMIA</span>
 
-            <summary>
+            <h1><?= e($pageTitle) ?></h1>
 
-                Semestri <?= $semester ?>
+            <p>
+                Shfleto lëndët, organizo semestrat dhe
+                kontrollo informacionet akademike.
+            </p>
+        </div>
 
-                · <?= count($semesterCourses) ?> lëndë
+        <div class="heading-art">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <i class="fa-solid fa-book-open"></i>
+        </div>
 
-            </summary>
+    </section>
 
-            <?php if (!$semesterCourses): ?>
+    <section class="course-stats">
 
-                <p>
-                    Nuk ka lëndë të regjistruara për këtë semestër.
-                </p>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+                <p>Lëndë të regjistruara</p>
+                <h2><?= $totalCourses ?></h2>
+            </div>
+        </div>
 
-            <?php else: ?>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <p>Kredi të regjistruara</p>
+                <h2><?= $totalCredits ?> ECTS</h2>
+            </div>
+        </div>
 
-                <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <p>Semestra me lëndë</p>
+                <h2><?= count(array_filter($semesterCounts)) ?> / 6</h2>
+            </div>
+        </div>
 
-                    <?php foreach ($semesterCourses as $course): ?>
+    </section>
 
-                        <div class="dashboard-card">
+    <section class="courses-section">
 
-                            <h3><?= e($course["name"]) ?></h3>
+        <div class="section-heading">
 
-                            <p>Kodi: <?= e($course["code"]) ?></p>
+            <div>
+                <h2>Lëndët akademike</h2>
+                <p>Zgjidh semestrin për të shfaqur lëndët.</p>
+            </div>
 
-                            <p>ECTS: <?= e($course["credits"]) ?></p>
+            <div class="course-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
 
+                <input type="search"
+                       id="courseSearch"
+                       aria-label="Kërko lëndë"
+                       placeholder="Kërko një lëndë...">
+            </div>
+
+        </div>
+
+        <div class="semester-tabs">
+
+            <button type="button"
+                    class="semester-btn active"
+                    data-semester="all"
+                    aria-pressed="true">
+                Të gjitha
+                <span><?= $totalCourses ?></span>
+            </button>
+
+            <?php for ($semester = 1; $semester <= 6; $semester++): ?>
+
+                <button type="button"
+                        class="semester-btn"
+                        data-semester="<?= $semester ?>"
+                        aria-pressed="false">
+
+                    Semestri <?= $semester ?>
+
+                    <span><?= $semesterCounts[$semester] ?></span>
+
+                </button>
+
+            <?php endfor; ?>
+
+        </div>
+
+        <div class="results-heading">
+
+            <h3 id="semesterTitle">Të gjitha lëndët</h3>
+
+            <span id="resultCount" aria-live="polite">
+                <?= $totalCourses ?> lëndë
+            </span>
+
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+
+            <?php foreach ($courses as $course): ?>
+
+                <article class="course-card"
+                         data-semester="<?= (int)$course['semester'] ?>"
+                         data-name="<?= e($course['name']) ?>"
+                         data-code="<?= e($course['code']) ?>">
+
+                    <div class="course-card-top">
+
+                        <div class="course-icon">
+                            <i class="fa-solid fa-book-open"></i>
                         </div>
 
-                    <?php endforeach; ?>
+                        <span class="course-code">
+                            <?= e($course["code"]) ?>
+                        </span>
 
-                </div>
+                    </div>
 
-            <?php endif; ?>
+                    <h3><?= e($course["name"]) ?></h3>
 
-        </details>
+                    <p class="course-category">
+                        Lëndë akademike
+                    </p>
 
-    <?php endfor; ?>
+                    <div class="course-information">
+
+                        <span>
+                            <i class="fa-solid fa-layer-group"></i>
+                            Semestri <?= e($course["semester"]) ?>
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-award"></i>
+                            <?= e($course["credits"]) ?> ECTS
+                        </span>
+
+                    </div>
+
+                    <details class="course-details">
+
+                        <summary>
+                            Detajet e lëndës
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="details-content">
+                            <p>Kodi: <?= e($course["code"]) ?></p>
+                            <p>Semestri: <?= e($course["semester"]) ?></p>
+                            <p>Kreditë: <?= e($course["credits"]) ?> ECTS</p>
+                        </div>
+
+                    </details>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="courses-empty" id="emptyState" hidden>
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Nuk u gjet asnjë lëndë</h3>
+            <p>Provo një kërkim tjetër ose zgjidh një semestër tjetër.</p>
+        </div>
+
+    </section>
 
 </main>
+
+<script>
+
+const semesterButtons = document.querySelectorAll(".semester-btn");
+const courseCards = document.querySelectorAll(".course-card");
+const courseSearch = document.getElementById("courseSearch");
+const semesterTitle = document.getElementById("semesterTitle");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+
+let selectedSemester = "all";
+
+function filterCourses() {
+
+    const search = courseSearch.value.toLowerCase().trim();
+    let visibleCourses = 0;
+
+    courseCards.forEach(card => {
+
+        const semester = card.dataset.semester;
+        const name = card.dataset.name.toLowerCase();
+        const code = card.dataset.code.toLowerCase();
+
+        const matchesSemester =
+            selectedSemester === "all" ||
+            semester === selectedSemester;
+
+        const matchesSearch =
+            name.includes(search) ||
+            code.includes(search);
+
+        const visible = matchesSemester && matchesSearch;
+
+        card.hidden = !visible;
+
+        if (visible) {
+            visibleCourses++;
+        }
+
+    });
+
+    semesterTitle.textContent =
+        selectedSemester === "all"
+            ? "Të gjitha lëndët"
+            : "Semestri " + selectedSemester;
+
+    resultCount.textContent = visibleCourses + " lëndë";
+
+    emptyState.hidden = visibleCourses !== 0;
+
+}
+
+semesterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        semesterButtons.forEach(item => {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        selectedSemester = button.dataset.semester;
+
+        filterCourses();
+
+    });
+
+});
+
+courseSearch.addEventListener("input", filterCourses);
+
+filterCourses();
+
+</script>
 
 </body>
 </html>

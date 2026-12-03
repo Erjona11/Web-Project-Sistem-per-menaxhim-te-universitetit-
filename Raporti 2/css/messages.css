@@ -647,3 +647,218 @@ a {
         font-size: 10px;
     }
 }
+:root {
+    --pink: #68436f;
+    --baby-pink: #f5eff6;
+    --light-pink: #faf7fb;
+    --soft-pink: #e5c9eb;
+    --white: #ffffff;
+    --line: #e5d9e9;
+    --ink: #261b30;
+    --muted: #756b7c;
+}
+
+body {
+    background: #f5eff6;
+}
+
+.messenger-shell {
+    background: var(--baby-pink);
+    border-color: var(--baby-pink);
+    box-shadow: 0 20px 60px rgba(104, 67, 111, 0.12);
+}
+.rail {
+    background: #68436f;
+}
+
+.rail-logo {
+    background: #a47bb4;
+    color: #ffffff;
+}
+
+.rail-link {
+    color: #ffffff;
+}
+
+.rail-link:hover,
+.rail-link.active {
+    background: #a47bb4;
+    color: #ffffff;
+}
+.contacts-panel {
+    background: #faf7fb;
+    border-color: #e5d9e9;
+}
+
+.contacts-top h2 {
+    color: #261b30;
+}
+
+.count {
+    background: #e5c9eb;
+    color: #68436f;
+}
+
+.search-wrap {
+    background: #f5eff6;
+    border-color: #e5d9e9;
+    box-shadow: 0 2px 4px rgba(104, 67, 111, 0.05);
+}
+
+.search-wrap span {
+    color: #68436f;
+}
+
+.search-wrap input::placeholder {
+    color: #97869e;
+}
+
+.list-heading {
+    color: #68436f;
+}
+
+.contact:hover,
+.contact.selected {
+    background: #e5c9eb;
+}
+
+.avatar {
+    background: linear-gradient(145deg, #a47bb4, #68436f);
+    color: #ffffff;
+}
+
+.contact:nth-child(3n+2) .avatar {
+    background: linear-gradient(145deg, #a47bb4, #76527f);
+}
+
+.contact:nth-child(3n) .avatar {
+    background: linear-gradient(145deg, #9873a6, #68436f);
+}
+
+.contact-info strong {
+    color: #261b30;
+}
+
+.contact-info small {
+    color: #756b7c;
+}
+
+.contact-arrow {
+    color: #68436f;
+}
+
+.contacts-bottom {
+    color: #68436f;
+}
+
+.no-contacts {
+    color: #68436f;
+}
+
+.conversation {
+    background: #f5eff6;
+}
+
+.conversation-header {
+    background: #f5eff6;
+    border-color: #e5d9e9;
+}
+
+.header-person strong {
+    color: #261b30;
+}
+
+.header-person small {
+    color: #756b7c;
+}
+
+.header-back {
+    color: #68436f;
+}
+
+.chat-messages {
+    background: #f5eff6;
+}
+
+.mine {
+    background: #68436f;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(19, 12, 20, 0.08);
+}
+
+.theirs {
+    background: #ffffff;
+    color: #261b30;
+}
+
+.message-time {
+    color: #756b7c;
+}
+
+.chat-form {
+    background: #ffffff;
+    border-color: #e5d9e9;
+}
+
+.chat-form input {
+    color: #261b30;
+}
+
+.chat-form input::placeholder {
+    color: #97869e;
+}
+
+.chat-form button {
+    background: #68436f;
+    color: #ffffff;
+}
+
+.chat-form button:hover {
+    background: #513457;
+}
+
+.empty-conversation {
+    color: #68436f;
+}
+
+.empty-conversation h2 {
+    color: #261b30;
+}
+
+.empty-icon {
+    color: #a47bb4;
+}
+
+.conversation-start {
+    color: #68436f;
+}
+
+.unread-badge {
+    background: #68436f;
+    color: #ffffff;
+}
+
+.unread-contact strong {
+    color: #261b30;
+}
+
+.unread-contact small {
+    color: #68436f;
+}
+
+.contact.has-unread {
+    background: #f0e5f3;
+}
+
+.contact.has-unread:hover {
+    background: #e5c9eb;
+}
+
+.contact.has-unread.selected {
+    background: #e5c9eb;
+}
+
+#totalUnread {
+    background: #68436f;
+    color: #ffffff;
+}

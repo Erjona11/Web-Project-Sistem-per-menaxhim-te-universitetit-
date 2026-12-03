@@ -259,3 +259,93 @@ body {
         font-size: 27px;
     }
 }
+body {
+    background: #f5eff6;
+    color: #261b30;
+}
+
+.signup-container {
+    background: #ffffff;
+    box-shadow: 0 15px 50px rgba(104, 67, 111, 0.12);
+}
+
+.signup-art {
+    background: #f5eff6;
+}
+
+.art-back {
+    color: #261b30;
+}
+
+.art-caption {
+    color: #68436f;
+}
+
+.signup-box h1 {
+    color: #261b30;
+}
+
+.signup-box h1 span {
+    color: #68436f;
+}
+
+.signup-kicker {
+    color: #68436f;
+}
+
+.signup-box h2 {
+    color: #261b30;
+}
+
+.signup-description {
+    color: #756b7c;
+}
+
+.signup-box label {
+    color: #261b30;
+}
+
+.signup-box input {
+    border-color: #e5d9e9;
+    background: #f5eff6;
+    color: #261b30;
+}
+
+.signup-box input:focus {
+    border-color: #68436f;
+    box-shadow: 0 0 0 3px rgba(104, 67, 111, 0.1);
+}
+
+.signup-box input::placeholder {
+    color: #97869e;
+}
+
+.signup-box input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #f5eff6 inset;
+    -webkit-text-fill-color: #261b30;
+}
+
+.submit-btn {
+    background: #68436f;
+    color: #ffffff;
+}
+
+.submit-btn:hover {
+    background: #513457;
+}
+
+.signin-text {
+    color: #756b7c;
+}
+
+.signin-text a {
+    color: #68436f;
+}
+
+.back-link {
+    color: #68436f;
+}
+
+.back-link:hover {
+    color: #261b30;
+}
