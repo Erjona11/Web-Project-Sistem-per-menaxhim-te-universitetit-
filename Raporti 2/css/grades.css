@@ -39,7 +39,7 @@ body {
     width: 100%;
     height: 160px;
     background: linear-gradient(to bottom, #261b30, transparent),
-                url("../images/about.jpg") center / cover;
+                url("../images/foto1.jpeg") center / cover;
     pointer-events: none;
 }
 

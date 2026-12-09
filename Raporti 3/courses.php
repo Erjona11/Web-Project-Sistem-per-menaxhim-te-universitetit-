@@ -87,7 +87,7 @@ if ($role !== "admin") {
     <title>Lëndët - Student Hub</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="../Raporti%202/css/courses.css?v=1">
+    <link rel="stylesheet" href="../Raporti%202/css/courses.css?v=2">
 </head>
 
 <body>
@@ -131,10 +131,10 @@ if ($role !== "admin") {
             <span>Lëndët</span>
         </div>
 
-        <a href="logout.php" class="logout-btn">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Dil
-        </a>
+       <a href="dashboard.php" class="logout-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+    Kthehu
+</a>
 
     </div>
 

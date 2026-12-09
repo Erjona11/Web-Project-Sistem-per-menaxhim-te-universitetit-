@@ -1,0 +1,488 @@
+/* STUDENT HUB - PROVIMET */
+
+.exams-heading {
+    margin-bottom: 22px;
+}
+
+.exams-heading .heading-art i {
+    font-size: 82px;
+    color: var(--purple);
+}
+
+
+/* MESAZHET */
+
+.exam-message {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 18px;
+    margin-bottom: 19px;
+    border-radius: 11px;
+    font-size: 13px;
+}
+
+.exam-message.success {
+    color: #267341;
+    background: #eaf7ed;
+    border: 1px solid #c9e9d0;
+}
+
+.exam-message.error {
+    color: #a63c4a;
+    background: #fff0f0;
+    border: 1px solid #f2caca;
+}
+
+
+/* STATISTIKAT */
+
+.exam-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.exam-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 19px;
+    background: #fff;
+    border: 1px solid #eee3f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(104, 67, 111, 0.06);
+}
+
+.exam-stat-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #f0e4f3;
+    color: var(--purple);
+    font-size: 21px;
+}
+
+.exam-stat p {
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.exam-stat h2 {
+    color: var(--dark);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+}
+
+
+/* SEKSIONET */
+
+.exam-form-panel,
+.exam-list-section {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #fff;
+    border: 1px solid #eee3f0;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(104, 67, 111, 0.05);
+}
+
+.exam-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.exam-section-heading h2 {
+    margin-bottom: 7px;
+    color: var(--dark);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+}
+
+.exam-section-heading p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.exam-section-heading > i {
+    color: var(--lavender);
+    font-size: 36px;
+}
+
+
+/* FORMULARI */
+
+.exam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.exam-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exam-field label {
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.exam-field input,
+.exam-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    color: var(--dark);
+    background: #fcf9fd;
+    border: 1px solid #e5d9e9;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s ease;
+}
+
+.exam-field input:focus,
+.exam-field select:focus {
+    border-color: var(--mauve);
+    box-shadow: 0 0 0 3px rgba(164, 123, 180, .12);
+}
+
+.exam-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 21px;
+}
+
+.exam-save-btn,
+.exam-register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 19px;
+    color: #fff;
+    background: var(--purple);
+    border: 0;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.exam-save-btn:hover,
+.exam-register-btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.exam-cancel-btn {
+    padding: 11px 18px;
+    color: var(--purple);
+    border: 1px solid #e5d9e9;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+
+/* KARTELAT E PROVIMEVE */
+
+.exam-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.exam-card {
+    display: flex;
+    gap: 16px;
+    min-width: 0;
+    padding: 18px;
+    background: #fcf9fd;
+    border: 1px solid #eee3f0;
+    border-radius: 14px;
+    transition: .25s ease;
+}
+
+.exam-card:hover {
+    border-color: var(--lavender);
+    box-shadow: 0 7px 20px rgba(104, 67, 111, .09);
+    transform: translateY(-2px);
+}
+
+
+/* DATA */
+
+.exam-card-date {
+    width: 66px;
+    min-width: 66px;
+    height: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: var(--purple);
+    background: #f0e4f3;
+}
+
+.exam-card-date span {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.exam-card-date strong {
+    margin-top: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.exam-card-date small {
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+
+/* INFORMACIONI I PROVIMIT */
+
+.exam-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.exam-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.exam-type-label {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.exam-state {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.exam-state.upcoming {
+    color: #277348;
+    background: #e4f4e9;
+}
+
+.exam-state.past {
+    color: #85768c;
+    background: #eee9f0;
+}
+
+.exam-card-content h3 {
+    margin-bottom: 4px;
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.exam-course-code {
+    margin-bottom: 11px;
+    color: #897b90;
+    font-size: 10px;
+}
+
+.exam-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 14px;
+}
+
+.exam-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-size: 10px;
+}
+
+.exam-meta i {
+    color: var(--mauve);
+}
+
+
+/* PARAQITJA E PROVIMIT */
+
+.exam-card-action {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eadfec;
+}
+
+.exam-card-action form {
+    margin: 0;
+}
+
+.registration-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.registration-status.registered {
+    color: #267341;
+}
+
+.registration-status.cancelled,
+.registration-status.past {
+    color: #8b7d91;
+}
+
+.exam-link-button {
+    padding: 0;
+    color: var(--purple);
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-link-button.cancel {
+    color: #a34d5a;
+}
+
+
+/* MENAXHIMI */
+
+.exam-manage-actions a,
+.exam-manage-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    color: var(--purple);
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-manage-actions button {
+    color: #b34d61;
+}
+
+
+/* NUK KA PROVIME */
+
+.exam-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 245px;
+    padding: 28px;
+    text-align: center;
+    background: #fcf9fd;
+    border-radius: 13px;
+}
+
+.exam-empty > i {
+    margin-bottom: 15px;
+    color: var(--lavender);
+    font-size: 45px;
+}
+
+.exam-empty h3 {
+    margin-bottom: 9px;
+    color: var(--purple);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+}
+
+.exam-empty p {
+    max-width: 420px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    .exam-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .exam-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .exam-stats,
+    .exam-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-form-panel,
+    .exam-list-section {
+        padding: 17px;
+    }
+
+    .exam-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .exam-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .exam-card-date {
+        width: 56px;
+        min-width: 56px;
+        height: 72px;
+    }
+
+}

@@ -206,7 +206,7 @@ $average = $passedGrades > 0
     <link rel="stylesheet" href="../Raporti%202/css/style.css">
     <link rel="stylesheet" href="../Raporti%202/css/dashboard.css?v=11">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="../Raporti%202/css/grades.css?v=1">
+    <link rel="stylesheet" href="../Raporti%202/css/grades.css?v=2">
 </head>
 
 <body>

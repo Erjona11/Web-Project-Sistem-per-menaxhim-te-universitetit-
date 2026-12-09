@@ -176,14 +176,13 @@ if ($role === "student") {
 $menu = [
     ["Ballina", "fa-house", "dashboard.php"],
     ["Lëndët", "fa-book-open", "courses.php"],
-    ["Orari", "fa-calendar-days", "schedule.php"],
+    ["Orari", "fa-calendar-days", "../Raporti%204/schedule.php"],
     ["Detyrat", "fa-clipboard-list", "assignments.php"],
     ["Notat", "fa-chart-column", "grades.php"],
-    ["Provimet", "fa-graduation-cap", "exams.php"],
-    ["Materialet", "fa-folder-open", "materials.php"],
-    ["Konsultimet", "fa-users", "consultations.php"],
+    ["Provimet", "fa-graduation-cap", "../Raporti%204/exams.php"],
+    ["Materialet", "fa-folder-open", "../Raporti%204/materials.php"],
     ["Mesazhet", "fa-comment-dots", "messages.php"],
-    ["Aktivitetet", "fa-calendar-check", "activities.php"]
+    ["Universiteti", "fa-building-columns", "../Raporti 4/universiteti.php"]
 ];
 
 if ($role === "admin") {
@@ -191,15 +190,17 @@ if ($role === "admin") {
         ["Ballina", "fa-house", "dashboard.php"],
         ["Përdoruesit", "fa-users", "users.php"],
         ["Departamentet", "fa-building", "departments.php"],
-        ["Lëndët", "fa-book-open", "courses.php"]
+        ["Lëndët", "fa-book-open", "courses.php"],
+        ["Orari", "fa-calendar-days", "../Raporti%204/schedule.php"],
+        ["Provimet", "fa-graduation-cap", "../Raporti%204/exams.php"]
     ];
 }
 
 $quickLinks = [
     ["Lëndët e mia", "Shiko lëndët e regjistruara", "fa-book-open", "courses.php"],
     ["Notat", "Shiko rezultatet akademike", "fa-chart-column", "grades.php"],
-    ["Provimet", "Kontrollo datat e provimeve", "fa-graduation-cap", "exams.php"],
-    ["Materialet", "Qasje në materialet mësimore", "fa-folder-open", "materials.php"]
+    ["Provimet", "Kontrollo datat e provimeve", "fa-graduation-cap", "../Raporti 4/exams.php"],
+    ["Materialet", "Shiko dhe shkarko materialet", "fa-folder-open", "../Raporti 4/materials.php"],
 ];
 
 if ($role === "profesor") {
@@ -251,7 +252,10 @@ if ($role === "admin") {
 
         <?php foreach ($menu as $item): ?>
 
-            <?php $available = is_file(__DIR__ . "/" . $item[2]); ?>
+           <?php
+    $filePath = rawurldecode($item[2]);
+    $available = is_file(__DIR__ . "/" . $filePath);
+?>
 
             <a href="<?= $available ? e($item[2]) : '#' ?>"
                class="menu-link <?= $item[2] === 'dashboard.php' ? 'active' : '' ?> <?= !$available ? 'unavailable' : '' ?>"

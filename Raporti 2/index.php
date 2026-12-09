@@ -30,7 +30,7 @@
             <li><a href="#contact">Kontakti</a></li>
         </ul>
 
-        <a href="login.php" class="login-btn">Hyr</a>
+        <a href="login.php" class="login-btn">Kyqu</a>
 
     </nav>
 </header>

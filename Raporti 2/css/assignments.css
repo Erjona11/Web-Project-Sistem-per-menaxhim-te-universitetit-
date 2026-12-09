@@ -4,12 +4,11 @@
 
 body {
     margin: 0;
-    background: #f3eef5;
+    background: #f5eff6;
     color: #261b30;
     font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
 }
-
 .main-panel {
     min-width: 0;
     min-height: 100vh;
@@ -48,20 +47,19 @@ body {
     margin-bottom: 8px;
 }
 
-.assignments-heading h1 {
+.assigments-brand h2 {
     font-family: Georgia, serif;
-    font-size: 34px;
-    font-weight: 700;
-    color: #261b30;
-    margin: 0 0 8px;
-}
-
-.assignments-heading p {
-    color: #75667d;
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 22px;
+    color: white;
     margin: 0;
 }
+
+.assigments-brand p {
+    color: #e5c9eb;
+    font-size: 11px;
+    margin: 3px 0 0;
+}
+
 
 .assignment-art {
     width: 80px;

@@ -164,16 +164,19 @@ button {
     padding: 22px 32px 35px;
 }
 
-.topbar {
+.topbar > a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #e4d9e8;
-    margin-bottom: 24px;
+    gap: 8px;
+    color: #68436f;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
 }
 
+.topbar > a:hover {
+    color: #a47bb4;
+}
 .breadcrumb {
     display: flex;
     align-items: center;
@@ -195,20 +198,19 @@ button {
 .breadcrumb a:hover {
     color: var(--purple);
 }
-
 .logout-btn {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 14px;
+    gap: 8px;
+    color: #68436f;
+    font-size: 13px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: 0.25s;
 }
 
 .logout-btn:hover {
-    color: var(--mauve);
+    color: #a47bb4;
 }
-
 .courses-heading {
     position: relative;
     display: flex;
