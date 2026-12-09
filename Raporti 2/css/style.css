@@ -654,33 +654,7 @@ header {
     isolation: isolate;
 }
 
-.features::before {
-    content: "";
-    position: absolute;
-    top: -270px;
-    left: -230px;
-    width: 480px;
-    height: 480px;
-    background: #e5c9eb;
-    border-radius: 50%;
-    box-shadow: 0 0 0 15px rgba(203, 166, 213, 0.18);
-    z-index: -1;
-    pointer-events: none;
-}
 
-.features::after {
-    content: "";
-    position: absolute;
-    right: -280px;
-    bottom: -250px;
-    width: 550px;
-    height: 550px;
-    background: #e5c9eb;
-    border-radius: 50%;
-    box-shadow: 0 0 0 35px rgba(203, 166, 213, 0.18);
-    z-index: -1;
-    pointer-events: none;
-}
 
 .services-heading {
     position: relative;

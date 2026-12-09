@@ -190,10 +190,14 @@ if ($role === "admin") {
         ["Ballina", "fa-house", "dashboard.php"],
         ["Përdoruesit", "fa-users", "users.php"],
         ["Departamentet", "fa-building", "departments.php"],
+        ["Semestrat", "fa-layer-group", "semesters.php"],
         ["Lëndët", "fa-book-open", "courses.php"],
         ["Orari", "fa-calendar-days", "../Raporti%204/schedule.php"],
         ["Provimet", "fa-graduation-cap", "../Raporti%204/exams.php"]
     ];
+}
+if ($role === "student") {
+    $menu[] = ["Semestri", "fa-layer-group", "semester.php"];
 }
 
 $quickLinks = [
