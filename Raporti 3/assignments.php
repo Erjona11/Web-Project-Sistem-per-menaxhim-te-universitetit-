@@ -135,6 +135,7 @@ asort($assignmentCourses);
 <link rel="stylesheet" href="../Raporti%202/css/courses.css?v=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="../Raporti%202/css/assignments.css?v=20">
+<link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
 </head>
 
 <body>

@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ==============================
+   STUDENT HUB - STANDARDI I PËRBASHKËT
+   Fonti, header-i (breadcrumb + Kthehu), titulli i faqes dhe sidebar-i
+   Ngarkohet i fundit në çdo faqe
+================================ */
+
+
+/* FONTI I PËRBASHKËT */
+
+body,
+.grades-layout {
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.assignments-section .section-heading h2,
+.assignment-card h3,
+.assignment-management h2,
+.grades-brand h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #e1d8e5;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.topbar .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #554c5e;
+}
+
+.topbar .breadcrumb a {
+    color: #68436f;
+    transition: 0.25s;
+}
+
+.topbar .breadcrumb a:hover {
+    color: #a47bb4;
+}
+
+.topbar .breadcrumb i {
+    font-size: 10px;
+    color: #a47bb4;
+}
+
+.topbar .breadcrumb span {
+    color: #68436f;
+    font-weight: 600;
+}
+
+.topbar > a,
+.topbar .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: #68436f;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.topbar > a:hover,
+.topbar .logout-btn:hover {
+    background: none;
+    color: #a47bb4;
+}
+
+.topbar > a i,
+.topbar .logout-btn i {
+    font-size: 13px;
+}
+
+
+/* NOTAT: style.css e detyron Arial te a, p, span, label... kthe Inter */
+
+.grades-layout :where(a, p, span, label, li, strong, button, input, select, textarea, th, td),
+.dashboard-container :where(a, p, span, label, li, strong, button, input, select, textarea, th, td) {
+    font-family: inherit;
+}
+
+
+/* HEADER I NOTAVE (nëse ende ka markup-in e vjetër grades-topbar) */
+
+.grades-topbar {
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #e1d8e5;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.grades-topbar > div {
+    gap: 10px;
+    color: #554c5e;
+    font-size: 13px;
+}
+
+.grades-topbar > div a {
+    color: #68436f;
+    font-size: 13px;
+}
+
+.grades-topbar > div i {
+    font-size: 10px;
+    color: #a47bb4;
+}
+
+.grades-topbar > div strong {
+    color: #68436f;
+    font-weight: 600;
+}
+
+.grades-topbar > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #68436f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grades-topbar > a:hover {
+    color: #a47bb4;
+}
+
+.grades-topbar > a i {
+    font-size: 13px;
+}
+
+
+/* TITULLI I FAQES (hero) TE DETYRAT, si te Lëndët dhe Notat */
+
+.assignments-heading {
+    min-height: 125px;
+    padding: 18px 25px;
+    border-radius: 14px;
+}
+
+.assignments-heading .heading-label {
+    margin-bottom: 6px;
+}
+
+.assignments-heading h1 {
+    margin: 0 0 6px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #261b30;
+}
+
+.assignments-heading p {
+    max-width: 550px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #554c5e;
+}
+
+
+/* TEKSTI I TITULLIT TE NOTAT */
+
+.grades-banner p {
+    color: #554c5e;
+}
+
+
+/* HAPËSIRA E PANELIT (desktop) */
+
+@media (min-width: 1001px) {
+
+    .main-panel,
+    .grades-main {
+        padding: 16px 28px 24px;
+    }
+
+}
+
+
+/* SIDEBAR-I I NOTAVE (si sidebar-i i faqeve të tjera) */
+
+@media (min-width: 1051px) {
+
+    .grades-layout {
+        grid-template-columns: 255px minmax(0, 1fr);
+    }
+
+    .grades-layout .grades-sidebar {
+        padding: 0;
+    }
+
+    .grades-layout .grades-brand {
+        gap: 15px;
+        margin: 0;
+        padding: 28px 22px;
+    }
+
+    .grades-layout .grades-logo {
+        width: 42px;
+        height: 42px;
+        border: 3px solid #ffffff;
+        font-size: 27px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .grades-layout .grades-logo::after {
+        width: 17px;
+        height: 5px;
+        right: -12px;
+    }
+
+    .grades-layout .grades-brand h2 {
+        font-size: 23px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .grades-layout .grades-brand p {
+        margin: 5px 0 0;
+    }
+
+    .grades-layout .grades-navigation {
+        padding: 10px 15px;
+    }
+
+    .grades-layout .grades-navigation a {
+        gap: 16px;
+        padding: 13px 18px;
+        font-size: 15px;
+        color: #f5eff6;
+    }
+
+    .grades-layout .grades-navigation a i {
+        width: 22px;
+        font-size: 18px;
+    }
+
+    .grades-layout .grades-navigation a.active {
+        color: #ffffff;
+    }
+
+}
+
+
+@media (min-width: 1500px) {
+
+    .grades-layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .grades-layout .grades-navigation a {
+        font-size: 16px;
+    }
+
+}

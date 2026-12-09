@@ -579,6 +579,7 @@ $activitiesReady = is_file(__DIR__ . "/activities.php");
 
     <link rel="stylesheet"
           href="css/exams.css?v=1">
+          <link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
 
 </head>
 
@@ -680,11 +681,10 @@ $activitiesReady = is_file(__DIR__ . "/activities.php");
 
         </div>
 
-        <a href="../Raporti 3/logout.php" class="logout-btn">
+               <a href="../Raporti 3/dashboard.php" class="logout-btn">
 
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-
-            Dil
+            <i class="fa-solid fa-arrow-left"></i>
+            Kthehu
 
         </a>
 

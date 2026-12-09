@@ -423,6 +423,7 @@ $success = $statusMessages[$status] ?? "";
 
     <link rel="stylesheet"
           href="css/schedule.css?v=1">
+          <link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
 
 </head>
 
