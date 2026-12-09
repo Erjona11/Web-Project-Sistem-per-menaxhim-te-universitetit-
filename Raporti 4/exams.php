@@ -556,7 +556,6 @@ $examTypes = [
 ];
 
 $materialsReady = is_file(__DIR__ . "/materials.php");
-$activitiesReady = is_file(__DIR__ . "/activities.php");
 
 ?>
 
@@ -579,7 +578,8 @@ $activitiesReady = is_file(__DIR__ . "/activities.php");
 
     <link rel="stylesheet"
           href="css/exams.css?v=1">
-          <link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
+
+    <link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
 
 </head>
 
@@ -643,15 +643,6 @@ $activitiesReady = is_file(__DIR__ . "/activities.php");
 
         </a>
 
-        <a href="<?= $activitiesReady ? 'activities.php' : '#' ?>"
-           class="menu-link <?= !$activitiesReady ? 'unavailable' : '' ?>"
-           <?= !$activitiesReady ? 'aria-disabled="true" title="Së shpejti"' : '' ?>>
-
-            <i class="fa-solid fa-calendar-check"></i>
-            <span>Aktivitetet</span>
-
-        </a>
-
         <a href="../Raporti 3/messages.php" class="menu-link">
             <i class="fa-solid fa-comment-dots"></i>
             <span>Mesazhet</span>
@@ -681,7 +672,7 @@ $activitiesReady = is_file(__DIR__ . "/activities.php");
 
         </div>
 
-               <a href="../Raporti 3/dashboard.php" class="logout-btn">
+        <a href="../Raporti 3/dashboard.php" class="logout-btn">
 
             <i class="fa-solid fa-arrow-left"></i>
             Kthehu

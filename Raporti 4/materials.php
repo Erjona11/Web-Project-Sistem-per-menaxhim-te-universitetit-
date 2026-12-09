@@ -1130,6 +1130,52 @@ $csrf = csrfToken();
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
         <link rel="stylesheet" href="../Raporti%202/css/header-standard.css?v=2">
+        <style>
+    body,
+    button,
+    input,
+    select,
+    textarea {
+        font-family: 'Inter', Arial, sans-serif !important;
+    }
+
+    .sidebar,
+    .sidebar * {
+        font-family: 'Inter', Arial, sans-serif !important;
+    }
+
+    .sidebar-logo h2,
+    .materials-content h2,
+    .materials-content h3,
+    .materials-content h4 {
+        font-family: 'Playfair Display', Georgia, serif !important;
+    }
+
+    .materials-content p,
+    .materials-content span,
+    .materials-content label,
+    .materials-content input,
+    .materials-content select,
+    .materials-content textarea,
+    .materials-content button {
+        font-family: 'Inter', Arial, sans-serif !important;
+    }
+    <style>
+    .sidebar i,
+    .sidebar .fa-solid,
+    .sidebar .fa-regular,
+    .sidebar .fa-brands {
+        font-family: "Font Awesome 6 Free" !important;
+        font-weight: 900 !important;
+        font-style: normal !important;
+    }
+
+    .sidebar .fa-solid::before {
+        font-family: "Font Awesome 6 Free" !important;
+        font-weight: 900 !important;
+    }
+</style>
+</style>
 
 </head>
 

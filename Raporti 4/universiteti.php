@@ -9,7 +9,6 @@ $menu = [
     ["Detyrat", "fa-clipboard-list", "../Raporti%203/assignments.php"],
     ["Notat", "fa-chart-column", "../Raporti%203/grades.php"],
     ["Materialet", "fa-folder-open", "materials.php"],
-    ["Aktivitetet", "fa-calendar-check", "activities.php"],
     ["Mesazhet", "fa-comment-dots", "../Raporti%203/messages.php"],
     ["Universiteti", "fa-building-columns", "universiteti.php"]
 ];

@@ -1,12 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-body,
-button,
-input,
-select,
-textarea {
-    font-family: 'Poppins', sans-serif;
-}
 .materials-content {
     padding: 28px 32px 40px;
     background: #f5eff6;
@@ -695,40 +686,33 @@ textarea {
         font-size: 13px;
     }
 }
-body,
-button,
-input,
-select,
-textarea {
-    font-family: inherit;
-    font-weight: 400;
+/* ===== MATERIALS - SAME FONT AS DASHBOARD ===== */
+
+.materials-content,
+.materials-content button,
+.materials-content input,
+.materials-content select,
+.materials-content textarea {
+    font-family: 'Inter', Arial, sans-serif !important;
 }
 
-.materials-content h1,
-.materials-content h2,
-.materials-content h3,
-.materials-content h4,
-.materials-content p,
-.materials-content span,
-.materials-content label,
-.materials-content a,
-.materials-content li {
-    font-weight: 400;
+.materials-hero h2,
+.material-card-title h3,
+.materials-section-header h2,
+.material-empty h4,
+.material-stat h3 {
+    font-family: 'Playfair Display', Georgia, serif !important;
 }
 
-.materials-content strong,
-.materials-content b {
-    font-weight: 600;
-}
-
-.materials-content .materials-hero h1 {
-    font-weight: 600;
-}
-
-.materials-content .material-card-title {
-    font-weight: 600;
-}
-
-.materials-content .materials-section-header h2 {
-    font-weight: 600;
+.materials-hero p,
+.material-card-title p,
+.materials-section-header p,
+.material-form-group label,
+.material-form-help,
+.material-item-info p,
+.material-meta,
+.material-upload-info,
+.material-review p,
+.material-empty p {
+    font-family: 'Inter', Arial, sans-serif !important;
 }
